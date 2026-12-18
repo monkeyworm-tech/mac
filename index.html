@@ -174,6 +174,23 @@ body.theme-dark .dock-placeholder{background-color:rgba(255,255,255,.2)}
 .settings-nav-item.active svg{fill:var(--text-main)}
 .settings-icon{width:28px;height:28px;border-radius:6px;display:flex;justify-content:center;align-items:center;flex-shrink:0;background:transparent}
 .appstore-nav-icon{width:18px;height:18px;fill:var(--text-main)}
+/* App Store "Play" listing */
+.appstore-play-list{display:flex;flex-direction:column;gap:14px;margin-top:16px}
+.appstore-play-row{display:flex;align-items:center;gap:16px;padding:12px 8px;border-bottom:1px solid var(--border-color)}
+.appstore-play-icon{width:64px;height:64px;border-radius:14px;object-fit:cover;flex-shrink:0;box-shadow:0 4px 10px rgba(0,0,0,.2)}
+.appstore-play-name{font-size:1.05rem;font-weight:600;color:var(--text-main);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.appstore-play-desc{font-size:.8rem;color:var(--text-sub);margin-top:2px}
+.appstore-install-btn{background:var(--system-blue);color:#fff;border:none;border-radius:999px;padding:7px 22px;font-size:.9rem;font-weight:600;cursor:pointer;flex-shrink:0;min-width:92px;text-align:center;transition:opacity .2s}
+.appstore-install-btn:hover{opacity:.85}
+.appstore-install-btn.installed{background:rgba(120,120,128,.28);color:var(--system-blue)}
+/* store-app web window */
+.webapp-view{position:relative;width:100%;height:100%;display:flex}
+.webapp-frame{flex:1;width:100%;height:100%;border:none;background:#fff}
+.theme-dark .webapp-frame{background:#1e1e1e}
+.webapp-blocked-overlay{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:var(--bg-window);color:var(--text-main);text-align:center;padding:24px}
+/* MuMuPlayer window */
+#app-mumu-window .mumu-view{flex:1;width:100%;height:100%;position:relative;background:#0b0c0e}
+#app-mumu-window .mumu-frame{position:absolute;inset:0;width:100%;height:100%;border:none}
 .bg-blue{background:var(--system-blue);transition:background-color .3s}
 .bg-gray{background:#8e8e93}
 .bg-cyan{background:#55befc}
@@ -1040,11 +1057,25 @@ body.expose-active .task-bar.vertical-right, body.app-expose-active .task-bar.ve
                 <div class="settings-pane-content active" id="appstore-pane-discover"><h2 style="font-weight: 300;">Discover</h2><hr style="border: none; border-top: 1px solid var(--border-color); margin: 12px 0;"><p style="color: var(--text-sub);">Explore new apps curated just for you.</p></div>
                 <div class="settings-pane-content" id="appstore-pane-create"><h2 style="font-weight: 300;">Create</h2><hr style="border: none; border-top: 1px solid var(--border-color); margin: 12px 0;"><p style="color: var(--text-sub);">Tools for artists, video editors, and designers.</p></div>
                 <div class="settings-pane-content" id="appstore-pane-work"><h2 style="font-weight: 300;">Work</h2><hr style="border: none; border-top: 1px solid var(--border-color); margin: 12px 0;"><p style="color: var(--text-sub);">Productivity apps to get things done.</p></div>
-                <div class="settings-pane-content" id="appstore-pane-play"><h2 style="font-weight: 300;">Play</h2><hr style="border: none; border-top: 1px solid var(--border-color); margin: 12px 0;"><p style="color: var(--text-sub);">Games and entertainment for everyone.</p></div>
+                <div class="settings-pane-content" id="appstore-pane-play"><h2 style="font-weight: 300;">Play</h2><hr style="border: none; border-top: 1px solid var(--border-color); margin: 12px 0;"><p style="color: var(--text-sub);">Games and entertainment for everyone.</p><div id="appstore-play-list" class="appstore-play-list"></div></div>
                 <div class="settings-pane-content" id="appstore-pane-develop"><h2 style="font-weight: 300;">Develop</h2><hr style="border: none; border-top: 1px solid var(--border-color); margin: 12px 0;"><p style="color: var(--text-sub);">Resources and IDEs for coders.</p></div>
                 <div class="settings-pane-content" id="appstore-pane-categories"><h2 style="font-weight: 300;">Categories</h2><hr style="border: none; border-top: 1px solid var(--border-color); margin: 12px 0;"><p style="color: var(--text-sub);">Browse apps by category.</p></div>
                 <div class="settings-pane-content" id="appstore-pane-updates"><h2 style="font-weight: 300;">Updates</h2><hr style="border: none; border-top: 1px solid var(--border-color); margin: 12px 0;"><p style="color: var(--text-sub);">Your apps are all up to date.</p></div>
             </main>
+        </div>
+    </div>
+    <div class="window" id="app-mumu-window" style="width: 1080px; height: 720px; left: 10%; top: 8%; display: none;" data-app-id="mumuplayer">
+        <div class="resize-handle resize-n" data-handle="n"></div><div class="resize-handle resize-s" data-handle="s"></div><div class="resize-handle resize-e" data-handle="e"></div><div class="resize-handle resize-w" data-handle="w"></div><div class="resize-handle resize-nw" data-handle="nw"></div><div class="resize-handle resize-ne" data-handle="ne"></div><div class="resize-handle resize-sw" data-handle="sw"></div><div class="resize-handle resize-se" data-handle="se"></div>
+        <div class="window-titlebar">
+            <div class="window-controls">
+                <button class="win-btn btn-close" id="mumu-close-btn"><span>✕</span></button>
+                <button class="win-btn btn-minimize" id="mumu-min-btn"><span>─</span></button>
+                <button class="win-btn btn-expand" id="mumu-expand-btn"><span>■</span></button>
+            </div>
+            <div class="window-title-text">MuMuPlayer</div>
+        </div>
+        <div class="window-content" style="background: #0b0c0e;">
+            <div class="mumu-view"><iframe class="mumu-frame" id="mumu-frame" src="MuMu_6.0.1_RdK28h.html" title="MuMuPlayer"></iframe></div>
         </div>
     </div>
     <div class="window" id="app-safari-window" style="width: 900px; height: 600px; left: 12%; top: 10%;">
@@ -1355,6 +1386,12 @@ body.expose-active .task-bar.vertical-right, body.app-expose-active .task-bar.ve
 <button id="dock-done-btn">Done</button>
 <script>
 const $=id=>document.getElementById(id);const $$=sel=>document.querySelectorAll(sel);
+/* closing the actual website (tab / browser) asks for confirmation */
+window.addEventListener('beforeunload',(e)=>{
+    e.preventDefault();
+    e.returnValue='';
+    return '';
+});
 function openMediaDB(){return new Promise(r=>{let req=indexedDB.open('os_media_db',1);req.onupgradeneeded=e=>{let db=e.target.result;if(!db.objectStoreNames.contains('media'))db.createObjectStore('media',{keyPath:'id'});};req.onsuccess=e=>r(e.target.result);req.onerror=()=>r(null);});}
 async function saveMediaDB(m){const db=await openMediaDB();if(!db)return;return new Promise(r=>{let t=db.transaction('media','readwrite');t.objectStore('media').put(m);t.oncomplete=()=>r();});}
 async function getAllMediaDB(){const db=await openMediaDB();if(!db)return[];return new Promise(r=>{let t=db.transaction('media','readonly');let req=t.objectStore('media').getAll();req.onsuccess=()=>r(req.result);req.onerror=()=>r([]);});}
@@ -1454,8 +1491,41 @@ function attemptSignIn(){if(loginPasswordInput.value===userProfileData.password)
 btnSignIn.addEventListener('click',attemptSignIn);
 loginPasswordInput.addEventListener('keydown',(e)=>{if(e.key==='Enter')attemptSignIn();});
 let customWallpaperData=null;
-const systemApps=[{id:'launchpad',name:'Launchpad',iconHtml:`<div class="app-icon" data-app-id="launchpad" style="background: none; box-shadow: none; border-radius: 11px;"><div class="app-icon-inner"><img src="https://macnative.com/wp-content/2025/12/Icon-App-LaunchPad.png" style="width: 100%; height: 100%; object-fit: cover; transform: scale(1.25);"></div></div>`},{id:'browser',name:'Safari',iconHtml:`<div class="app-icon" data-app-id="browser" style="background: none; box-shadow: none; border-radius: 11px;"><div class="app-icon-inner"><img src="https://help.apple.com/assets/694059D0C518698CA301A7F5/694059D2E3D62F01EF0FA1EE/en_US/c5fc04e9594cf6863af8713a08f5c512.png" style="width: 100%; height: 100%; object-fit: cover;"></div></div>`},{id:'messages',name:'Messages',iconHtml:`<div class="app-icon" data-app-id="messages" style="background: none; box-shadow: none; border-radius: 11px;"><div class="app-icon-inner"><img src="https://help.apple.com/assets/694059163A98DA7C77096BB3/6940591877CC4A95400B60E4/en_US/aa2633c8fb2814decdff5ee6b4dde94e.png" style="width: 100%; height: 100%; object-fit: cover;"></div></div>`},{id:'appstore',name:'App Store',iconHtml:`<div class="app-icon" data-app-id="appstore" style="background: none; box-shadow: none; border-radius: 11px;"><div class="app-icon-inner"><img src="https://static.wikia.nocookie.net/logopedia/images/9/94/App_Store_2025_II.png/revision/latest/scale-to-width-down/200?cb=20250707121018" style="width: 100%; height: 100%; object-fit: cover;"></div></div>`},{id:'calc',name:'Calculator',iconHtml:`<div class="app-icon" data-app-id="calc" style="background: none; box-shadow: none; border-radius: 11px;"><div class="app-icon-inner"><img src="https://help.apple.com/assets/67DB4A443E933AA73E0B736E/67DB4A441BBBD795C80FED6E/en_US/d7683090881be82d88efa4ac1d3aec74.png" style="width: 100%; height: 100%; object-fit: cover;"></div></div>`},{id:'settings',name:'System Settings',iconHtml:`<div class="app-icon" data-app-id="settings" style="background: none; box-shadow: none; border-radius: 11px;"><div class="app-icon-inner"><img src="https://www.macfreak.nl/modules/news/images/iOS26-Instellingen-icoon.jpg" style="width: 100%; height: 100%; object-fit: cover; transform: scale(1.5);"></div></div>`},{id:'photobooth',name:'Photo Booth',iconHtml:`<div class="app-icon" data-app-id="photobooth" style="background: none; box-shadow: none; border-radius: 11px;"><div class="app-icon-inner"><img src="https://help.apple.com/assets/67DB75F2DEA79105ED0E2B61/67DB75F4355277E84408786B/en_US/17f2a9615f46948f9f909f3ed01b6452.png" style="width: 100%; height: 100%; object-fit: cover;"></div></div>`},{id:'photos',name:'Photos',iconHtml:`<div class="app-icon" data-app-id="photos" style="background: none; box-shadow: none; border-radius: 11px;"><div class="app-icon-inner"><img src="https://help.apple.com/assets/68CC87B9CAAD76736901E52B/68CC87BBC2E039F703036A8A/en_US/d1c53b6b8d4bae14b946fa9a54794550.png" style="width: 100%; height: 100%; object-fit: cover;"></div></div>`},{id:'files',name:'Finder',iconHtml:`<div class="app-icon" data-app-id="files" style="background: none; box-shadow: none; border-radius: 11px;"><div class="app-icon-inner"><img src="https://upload.wikimedia.org/wikipedia/commons/b/b9/Finder_Icon_macOS_Tahoe.png" style="width: 100%; height: 100%; object-fit: cover;"></div></div>`}];
+const systemApps=[{id:'launchpad',name:'Launchpad',iconHtml:`<div class="app-icon" data-app-id="launchpad" style="background: none; box-shadow: none; border-radius: 11px;"><div class="app-icon-inner"><img src="https://macnative.com/wp-content/2025/12/Icon-App-LaunchPad.png" style="width: 100%; height: 100%; object-fit: cover; transform: scale(1.25);"></div></div>`},{id:'browser',name:'Safari',iconHtml:`<div class="app-icon" data-app-id="browser" style="background: none; box-shadow: none; border-radius: 11px;"><div class="app-icon-inner"><img src="https://help.apple.com/assets/694059D0C518698CA301A7F5/694059D2E3D62F01EF0FA1EE/en_US/c5fc04e9594cf6863af8713a08f5c512.png" style="width: 100%; height: 100%; object-fit: cover;"></div></div>`},{id:'messages',name:'Messages',iconHtml:`<div class="app-icon" data-app-id="messages" style="background: none; box-shadow: none; border-radius: 11px;"><div class="app-icon-inner"><img src="https://help.apple.com/assets/694059163A98DA7C77096BB3/6940591877CC4A95400B60E4/en_US/aa2633c8fb2814decdff5ee6b4dde94e.png" style="width: 100%; height: 100%; object-fit: cover;"></div></div>`},{id:'appstore',name:'App Store',iconHtml:`<div class="app-icon" data-app-id="appstore" style="background: none; box-shadow: none; border-radius: 11px;"><div class="app-icon-inner"><img src="https://static.wikia.nocookie.net/logopedia/images/9/94/App_Store_2025_II.png/revision/latest/scale-to-width-down/200?cb=20250707121018" style="width: 100%; height: 100%; object-fit: cover;"></div></div>`},{id:'calc',name:'Calculator',iconHtml:`<div class="app-icon" data-app-id="calc" style="background: none; box-shadow: none; border-radius: 11px;"><div class="app-icon-inner"><img src="https://help.apple.com/assets/67DB4A443E933AA73E0B736E/67DB4A441BBBD795C80FED6E/en_US/d7683090881be82d88efa4ac1d3aec74.png" style="width: 100%; height: 100%; object-fit: cover;"></div></div>`},{id:'settings',name:'System Settings',iconHtml:`<div class="app-icon" data-app-id="settings" style="background: none; box-shadow: none; border-radius: 11px;"><div class="app-icon-inner"><img src="https://static.wikia.nocookie.net/logopedia/images/3/31/Settings_2026_beta_4.png/revision/latest?cb=20260902163358" style="width: 100%; height: 100%; object-fit: cover;"></div></div>`},{id:'photobooth',name:'Photo Booth',iconHtml:`<div class="app-icon" data-app-id="photobooth" style="background: none; box-shadow: none; border-radius: 11px;"><div class="app-icon-inner"><img src="https://help.apple.com/assets/67DB75F2DEA79105ED0E2B61/67DB75F4355277E84408786B/en_US/17f2a9615f46948f9f909f3ed01b6452.png" style="width: 100%; height: 100%; object-fit: cover;"></div></div>`},{id:'photos',name:'Photos',iconHtml:`<div class="app-icon" data-app-id="photos" style="background: none; box-shadow: none; border-radius: 11px;"><div class="app-icon-inner"><img src="https://help.apple.com/assets/68CC87B9CAAD76736901E52B/68CC87BBC2E039F703036A8A/en_US/d1c53b6b8d4bae14b946fa9a54794550.png" style="width: 100%; height: 100%; object-fit: cover;"></div></div>`},{id:'files',name:'Finder',iconHtml:`<div class="app-icon" data-app-id="files" style="background: none; box-shadow: none; border-radius: 11px;"><div class="app-icon-inner"><img src="https://upload.wikimedia.org/wikipedia/commons/b/b9/Finder_Icon_macOS_Tahoe.png" style="width: 100%; height: 100%; object-fit: cover;"></div></div>`}];
 const gridOccupancyMatrix={};let launchpadGridOccupancy={};let lpFolders={};let lpOpenFolderId=null;let lpDragState={active:false,el:null,itemKey:null,appId:null,folderId:null,isFolder:false,startX:0,startY:0,startLeft:0,startTop:0,initialCellX:0,initialCellY:0,moved:false,hoverKey:null,hoverTimer:null,folderBoxShown:false,folderBoxTargetKey:null,displacedApp:null,lastMoveTime:0,lastX:0,lastY:0,velocity:0};
+
+/* ===================== APP STORE CATALOG & INSTALLED APPS ===================== */
+/* Apps that ship in the App Store "Play" tab. The user can install them,
+   they then appear in Launchpad, can be dragged to the Dock, and the
+   install state persists in localStorage. */
+const storeApps = [
+    { id:'roblox', name:'Roblox', url:'https://roblox-devt.github.io/home',
+      icon:'https://static.wikia.nocookie.net/logopedia/images/2/28/400x400ia-75.webp/revision/latest/scale-to-width-down/250?cb=20260412004126',
+      desc:'Roblox adventure portal.' },
+    { id:'geometry-dash', name:'Geometry Dash', url:'https://web-dashers.github.io',
+      icon:'https://m.media-amazon.com/images/I/61mVIP6Oo1L.png',
+      desc:'Rhythm-based platformer.' },
+    { id:'gd-meltdown', name:'Geometry Dash Meltdown', url:'https://monkeyworm-tech.github.io/meltdown',
+      icon:'https://m.media-amazon.com/images/I/91bzCDiryZL.png',
+      desc:'The Meltdown spin-off.' },
+    { id:'mumuplayer', name:'MuMuPlayer', url:'',
+      icon:'https://www.neatnettricks.com/wp-content/uploads/mumu-player.png',
+      desc:'Multi-instance Android simulator.' },
+    { id:'mclauncher', name:'Minecraft Launcher', url:'mclau.html',
+      icon:'https://static.wikia.nocookie.net/logopedia/images/e/e3/Minecraft_Launcher.svg/revision/latest/scale-to-width-down/200?cb=20260711060356',
+      desc:'Play Minecraft: Java & Bedrock Edition.' }
+];
+let installedApps = JSON.parse(localStorage.getItem('os_installed_apps') || '[]');
+function isAppInstalled(appId){ return installedApps.includes(appId); }
+function persistInstalledApps(){ localStorage.setItem('os_installed_apps', JSON.stringify(installedApps)); }
+function getStoreApp(appId){ return storeApps.find(a => a.id === appId); }
+function getAnyApp(appId){ return systemApps.find(a => a.id === appId) || storeApps.find(a => a.id === appId); }
+
+/* Launchpad/dock icon html for a store app (id must be prefixed so it can
+   never collide with system apps) */
+function storeAppIconHtml(app){
+    return `<div class="app-icon" data-app-id="${app.id}" style="background: none; box-shadow: none; border-radius: 11px;"><div class="app-icon-inner"><img src="${app.icon}" style="width: 100%; height: 100%; object-fit: cover;"></div></div>`;
+}
 function saveDesktopPositions(){const p={};for(const[c,a]of Object.entries(gridOccupancyMatrix))p[a]=c;localStorage.setItem('os_desktop_positions',JSON.stringify(p));}
 function saveTaskbarOrder(){const o=Array.from(taskbar.querySelectorAll('.app-icon')).map(el=>el.getAttribute('data-app-id'));localStorage.setItem('os_taskbar_order',JSON.stringify(o));}
 function saveLaunchpadPositions(){const pos={};for(const[coord,itemKey]of Object.entries(launchpadGridOccupancy))pos[itemKey]=coord;localStorage.setItem('os_launchpad_positions',JSON.stringify(pos));}
@@ -1471,7 +1541,7 @@ let desktops = [{id: 1, name: 'Desktop 1'}];
 let currentDesktop = 1;
 let windowIdCounter = 0;
 
-async function initializeDesktopRuntime(){desktop.style.display='block';osStatusBar.style.display='flex';taskbar.style.display='flex';updateOsStatusBar();updateStatusBarColor();customWallpaperData=localStorage.getItem('os_custom_wallpaper');applySavedWallpaper();applySavedTheme();try{photosMedia=await getAllMediaDB();}catch(e){photosMedia=[];}try{photoAlbums=JSON.parse(localStorage.getItem('os_photo_albums')||'[]');}catch(e){photoAlbums=[];}photosMedia.forEach(m=>{if(!m.dateTaken)m.dateTaken=Date.now();if(!m.albums)m.albums=[];if(m.hidden===undefined)m.hidden=false;if(m.deleted===undefined)m.deleted=false;});renderDesktopAndTaskbarGrid();renderDesktopShortcuts();initWindowManager();initGenericAppWindows();initCalcWindow();initSafariWindow();initAppStoreWindow();initPhotoBoothWindow();initPhotosWindow();initControlCenter();initDockSettings();initLaunchpadFolderHandlers();setupKeyboardShortcuts();document.addEventListener('click',(e)=>{const link=e.target.closest('a');if(link&&link.getAttribute('href')){const href=link.getAttribute('href');if(href.startsWith('http://')||href.startsWith('https://')){e.preventDefault();openSafariWithUrl(href);bringToFront(safariWindow);}}});}
+async function initializeDesktopRuntime(){desktop.style.display='block';osStatusBar.style.display='flex';taskbar.style.display='flex';updateOsStatusBar();updateStatusBarColor();customWallpaperData=localStorage.getItem('os_custom_wallpaper');applySavedWallpaper();applySavedTheme();try{photosMedia=await getAllMediaDB();}catch(e){photosMedia=[];}try{photoAlbums=JSON.parse(localStorage.getItem('os_photo_albums')||'[]');}catch(e){photoAlbums=[];}photosMedia.forEach(m=>{if(!m.dateTaken)m.dateTaken=Date.now();if(!m.albums)m.albums=[];if(m.hidden===undefined)m.hidden=false;if(m.deleted===undefined)m.deleted=false;});renderDesktopAndTaskbarGrid();renderDesktopShortcuts();initWindowManager();initMumuWindow();initGenericAppWindows();initCalcWindow();initSafariWindow();initAppStoreWindow();initPhotoBoothWindow();initPhotosWindow();initControlCenter();initDockSettings();initLaunchpadFolderHandlers();setupKeyboardShortcuts();document.addEventListener('click',(e)=>{const link=e.target.closest('a');if(link&&link.getAttribute('href')){const href=link.getAttribute('href');if(href.startsWith('http://')||href.startsWith('https://')){e.preventDefault();openSafariWithUrl(href);bringToFront(safariWindow);}}});}
 function applySavedWallpaper(){
     const wp=$('pane-wallpaper-preview');
     const bgUrl = customWallpaperData || 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1920';
@@ -1479,7 +1549,7 @@ function applySavedWallpaper(){
     if (wp) wp.style.backgroundImage=`url('${bgUrl}')`;
     document.querySelectorAll('.lock-bg').forEach(bg => { bg.style.backgroundImage = `url('${bgUrl}')`; });
 }
-function renderDesktopAndTaskbarGrid(){const dgc=$('desktop-apps-grid'),tc=$('system-taskbar');dgc.innerHTML='';tc.innerHTML='';const savedOrder=JSON.parse(localStorage.getItem('os_taskbar_order')||'[]');const dockApps=savedOrder.length>0?savedOrder.map(id=>systemApps.find(a=>a.id===id)).filter(Boolean):systemApps;
+function renderDesktopAndTaskbarGrid(){const dgc=$('desktop-apps-grid'),tc=$('system-taskbar');dgc.innerHTML='';tc.innerHTML='';const savedOrder=JSON.parse(localStorage.getItem('os_taskbar_order')||'[]');const lookup=id=>systemApps.find(a=>a.id===id)||(getStoreApp(id)&&isAppInstalled(id)?{id:getStoreApp(id).id,name:getStoreApp(id).name,iconHtml:storeAppIconHtml(getStoreApp(id))}:null);const dockApps=savedOrder.length>0?savedOrder.map(id=>lookup(id)).filter(Boolean):systemApps.concat(installedApps.map(id=>getStoreApp(id)).filter(Boolean).map(a=>({id:a.id,name:a.name,iconHtml:storeAppIconHtml(a)})));
     dockApps.forEach((app)=>{
         let isInsideFolder = false;
         for (const fid in dockFolders) {
@@ -1508,12 +1578,26 @@ function renderDesktopAndTaskbarGrid(){const dgc=$('desktop-apps-grid'),tc=$('sy
     });
     updateDockIndicators();
 }
-function getTargetWindow(appId){if(appId==='settings')return settingsAppWindow;if(appId==='browser')return safariWindow;if(appId==='appstore')return appstoreWindow;if(appId==='photobooth')return photoboothWindow;if(appId==='photos')return photosWindow;if(appId==='calc')return calcWindow;return genericWindow;}
+function getTargetWindow(appId){
+    const sa=getStoreApp(appId);
+    if(sa){
+        if(appId==='mumuplayer')return $('app-mumu-window');
+        const existing=document.getElementById(`app-store-${appId}-window`);
+        if(existing)return existing;
+        return createStoreAppWindow(appId);
+    }
+    if(appId==='settings')return settingsAppWindow;if(appId==='browser')return safariWindow;if(appId==='appstore')return appstoreWindow;if(appId==='photobooth')return photoboothWindow;if(appId==='photos')return photosWindow;if(appId==='calc')return calcWindow;return genericWindow;}
 function openAppRoute(appId){
     const win = getTargetWindow(appId);
     if (win) {
         win.setAttribute('data-desktop', currentDesktop);
         win.setAttribute('data-app-id', appId);
+    }
+    if(getStoreApp(appId)){
+        if(appId==='mumuplayer')restoreMumuWindow();
+        else restoreStoreAppWindow(appId);
+        setTimeout(() => bringToFront(getTargetWindow(appId)), 50);
+        return;
     }
     if(appId==='settings')restoreWindow();
     else if(appId==='browser')restoreSafariWindow();
@@ -1525,7 +1609,187 @@ function openAppRoute(appId){
     
     setTimeout(() => bringToFront(getTargetWindow(appId)), 50);
 }
+/* ---- dynamic windows for App Store installs (Roblox / Geometry Dash / ...) ---- */
+/* ============ shared web-app window factory ============
+   Used by App Store apps, MuMuPlayer simulator windows and Minecraft
+   Launcher game windows. Any window that embeds an external site is a
+   real OS window: traffic lights, drag, resize, minimize, fullscreen. */
+function createStoreAppWindow(appId){ return openWebAppWindow(appId); }
+function openWebAppWindow(appId, opts){
+    const app = getStoreApp(appId) || { id: appId, name: appId, url: '', icon: '' };
+    const o = Object.assign({ name: app.name, url: app.url, icon: app.icon || '', width: 960, height: 640 }, opts || {});
+    const existing = document.getElementById(`app-store-${appId}-window`);
+    const win = existing || document.createElement('div');
+    const fresh = !existing;
+    if (fresh){
+        win.className='window';
+        win.id=`app-store-${appId}-window`;
+        win.style.cssText=`width:${o.width}px;height:${o.height}px;left:12%;top:10%;display:none;`;
+        win.innerHTML=`
+        <div class="resize-handle resize-n" data-handle="n"></div><div class="resize-handle resize-s" data-handle="s"></div><div class="resize-handle resize-e" data-handle="e"></div><div class="resize-handle resize-w" data-handle="w"></div><div class="resize-handle resize-nw" data-handle="nw"></div><div class="resize-handle resize-ne" data-handle="ne"></div><div class="resize-handle resize-sw" data-handle="sw"></div><div class="resize-handle resize-se" data-handle="se"></div>
+        <div class="window-titlebar"><div class="window-controls">
+            <button class="win-btn btn-close"><span>✕</span></button>
+            <button class="win-btn btn-minimize"><span>─</span></button>
+            <button class="win-btn btn-expand"><span>■</span></button>
+        </div><div class="window-title-text">${o.name}</div></div>
+        <div class="window-content" style="background:var(--bg-window);">
+            <div class="webapp-view">
+                <iframe class="webapp-frame" src="about:blank" referrerpolicy="no-referrer" allow="autoplay; fullscreen; gamepad; clipboard-write" allowfullscreen></iframe>
+                <div class="webapp-blocked-overlay"><h3>${o.name}</h3><p>This website can't be embedded. Open it in Safari instead.</p></div>
+            </div>
+        </div>`;
+        desktop.appendChild(win);
+    }
+    win.setAttribute('data-app-id', appId);
+    const frame = win.querySelector('.webapp-frame');
+    if (o.url && frame.getAttribute('src') !== o.url) frame.src = o.url;
+    if (fresh){
+        win.querySelector('.btn-close').addEventListener('click',(e)=>{
+            e.stopPropagation();
+            closeWindow(win);
+        });
+        win.querySelector('.btn-minimize').addEventListener('click',(e)=>{
+            e.stopPropagation();
+            minimizeWin(win);
+        });
+        win.querySelector('.btn-expand').addEventListener('click',(e)=>{
+            e.stopPropagation();
+            if(e.shiftKey||shiftPressed)maximizeWindow(win);
+            else{win.classList.add('state-transition');win.classList.toggle('fullscreen');setTimeout(()=>win.classList.remove('state-transition'),700);updateStatusBarColor();syncFullscreenChrome();}
+        });
+        win.addEventListener('mousedown',()=>bringToFront(win));
+        initWindowDragging(win,{
+            get left(){return parseFloat(win.style.left);},set left(v){win.style.left=v+'px';},
+            get top(){return parseFloat(win.style.top);},set top(v){win.style.top=v+'px';},
+            get width(){return parseFloat(win.style.width);},set width(v){win.style.width=v+'px';},
+            get height(){return parseFloat(win.style.height);},set height(v){win.style.height=v+'px';}
+        });
+    }
+    /* the site inside is external: when it unloads (player leaves or reloads),
+       the browser asks for confirmation via beforeunload. The app window
+       itself closes silently with the traffic lights. */
+    frame.addEventListener('load',()=>{
+        try{
+            frame.contentWindow.addEventListener('beforeunload',(ev)=>{
+                ev.preventDefault();
+                ev.returnValue='';
+                return '';
+            });
+        }catch(err){/* cross-origin sites can't be instrumented; that's fine */}
+    });
+    return win;
+}
+function restoreStoreAppWindow(appId){
+    const win = openWebAppWindow(appId);
+    if(!win)return;
+    win.setAttribute('data-desktop',currentDesktop);
+    restoreWin(win);
+}
+
+/* ---- MuMuPlayer window (embeds the MuMu launcher page in an iframe) ---- */
+const mumuWindow=$('app-mumu-window');
+let mumuLeft=90,mumuTop=60,mumuWidth=1080,mumuHeight=700,isMumuFullscreen=false;
+function initMumuWindow(){
+    if(!mumuWindow)return;
+    mumuWindow.style.left=`${mumuLeft}px`;mumuWindow.style.top=`${mumuTop}px`;
+    mumuWindow.style.width=`${mumuWidth}px`;mumuWindow.style.height=`${mumuHeight}px`;
+    $('mumu-close-btn').addEventListener('click',(e)=>{e.stopPropagation();closeWindow(mumuWindow);isMumuFullscreen=false;mumuWindow.classList.remove('fullscreen');syncFullscreenChrome();mumuHostCloseAll();});
+    $('mumu-min-btn').addEventListener('click',(e)=>{e.stopPropagation();minimizeMumuWindow();});
+    $('mumu-expand-btn').addEventListener('click',(e)=>{
+        e.stopPropagation();
+        if(e.shiftKey||shiftPressed)maximizeWindow(mumuWindow);
+        else{mumuWindow.classList.add('state-transition');toggleFullscreen(mumuWindow,()=>isMumuFullscreen,(v)=>isMumuFullscreen=v);setTimeout(()=>mumuWindow.classList.remove('state-transition'),700);}
+    });
+    initWindowDragging(mumuWindow,{
+        get left(){return parseFloat(mumuWindow.style.left);},set left(v){mumuWindow.style.left=v+'px';},
+        get top(){return parseFloat(mumuWindow.style.top);},set top(v){mumuWindow.style.top=v+'px';},
+        get width(){return parseFloat(mumuWindow.style.width);},set width(v){mumuWindow.style.width=v+'px';},
+        get height(){return parseFloat(mumuWindow.style.height);},set height(v){mumuWindow.style.height=v+'px';}
+    });
+}
+function minimizeMumuWindow(){ minimizeWin(mumuWindow); if(isMumuFullscreen){isMumuFullscreen=false;mumuWindow.classList.remove('fullscreen');syncFullscreenChrome();} }
+function restoreMumuWindow(){ if(!mumuWindow)return; mumuWindow.setAttribute('data-desktop',currentDesktop); restoreWin(mumuWindow); }
+
+/* ============ MuMuPlayer host bridge ============
+   The launcher iframe asks the OS to open each device simulator as a REAL
+   OS window (mumu-host-open), notify about power state, and close them when
+   the device is powered down (mumu-host-close). Each simulator window embeds
+   simulator.html — the same page with its built-in buttons. */
+function mumuSimWinId(instId){ return `app-store-mumu-sim-${instId}-window`; }
+function getMumuSimWin(instId){ return document.getElementById(mumuSimWinId(instId)); }
+function mumuHostOpenSim(msg){
+    const appId = `mumu-sim-${msg.inst.id}`;
+    const id = mumuSimWinId(msg.inst.id);
+    let win = document.getElementById(id);
+    const portrait = msg.inst.orientation === 'portrait';
+    if (!win){
+        win = openWebAppWindow(appId, {
+            name: msg.inst.name || 'MuMu Device',
+            url: `simulator.html#${encodeURIComponent(JSON.stringify(msg.inst))}`,
+            icon: '',
+            width: portrait ? 430 : 1180,
+            height: portrait ? 760 : 740
+        });
+        if (!win) return;
+        win.setAttribute('data-app-id','mumuplayer');
+        win.classList.add('mumu-sim-window');
+        /* closing the simulator window powers the device off in the launcher */
+        win.querySelector('.btn-close').addEventListener('click',()=>{
+            mumuPost({ type:'mumu-host-closed', id: msg.inst.id });
+        });
+    } else {
+        const frame=win.querySelector('.webapp-frame');
+        const url=`simulator.html#${encodeURIComponent(JSON.stringify(msg.inst))}`;
+        if(frame.getAttribute('src')!==url)frame.src=url;
+    }
+    win.setAttribute('data-desktop',currentDesktop);
+    restoreWin(win);
+    setTimeout(()=>bringToFront(win),50);
+}
+function mumuHostCloseSim(instId){
+    const win=getMumuSimWin(instId);
+    if(win)closeWindow(win);
+}
+function mumuHostCloseAll(){
+    document.querySelectorAll('.mumu-sim-window').forEach(w=>closeWindow(w));
+}
+function mumuPost(msg){
+    const frame=$('mumu-frame');
+    try{ frame.contentWindow.postMessage(msg,'*'); }catch(e){}
+}
+window.addEventListener('message',(e)=>{
+    const d=e.data;
+    if(!d||typeof d!=='object')return;
+    if(d.type==='mumu-host-open'&&d.inst&&d.inst.id!=null){ mumuHostOpenSim(d); return; }
+    if(d.type==='mumu-host-close'&&d.id!=null){ mumuHostCloseSim(d.id); return; }
+    if(d.type==='mumu-host-focus'&&d.id!=null){ const w=getMumuSimWin(d.id); if(w)bringToFront(w); return; }
+    /* Minecraft Launcher: open a game window embedding the selected version */
+    if(d.type==='mclau-open'&&d.url){
+        const id='mc-game-'+(d.game||'java').replace(/[^a-z0-9-]/gi,'');
+        const win=openWebAppWindow(id,{
+            name:d.title||'Minecraft',
+            url:d.url,
+            icon:'',
+            width:Math.min(1280,window.innerWidth-80),
+            height:Math.min(800,window.innerHeight-100)
+        });
+        if(!win)return;
+        win.setAttribute('data-app-id','mclauncher');
+        win.classList.add('mc-game-window');
+        win.setAttribute('data-desktop',currentDesktop);
+        restoreWin(win);
+        setTimeout(()=>bringToFront(win),50);
+        return;
+    }
+    if(d.type==='mclau-close-all'){
+        document.querySelectorAll('.mc-game-window').forEach(w=>closeWindow(w));
+        return;
+    }
+});
 function quitApp(appId) {
+    /* closing the app also closes the windows it spawned */
+    if(appId==='mumuplayer')mumuHostCloseAll();
+    if(appId==='mclauncher')document.querySelectorAll('.mc-game-window').forEach(w=>closeWindow(w));
     document.querySelectorAll('.window.open').forEach(w => {
         if ((w.getAttribute('data-app-id') || 'generic') === appId) {
             const btn = w.querySelector('.btn-close');
@@ -1569,8 +1833,8 @@ function handleTaskbarIconClick(appId){
         bringToFront(topmostAppWin);
     }
 }
-function restoreAppFromMinimize(appId){if(appId==='settings')restoreWindow();else if(appId==='browser')restoreSafariWindow();else if(appId==='appstore')restoreAppStoreWindow();else if(appId==='photobooth')restorePhotoBoothWindow();else if(appId==='photos')restorePhotosWindow();else if(appId==='calc')restoreCalcWindow();else restoreGenericWindow();}
-function minimizeAppFromDock(appId){if(appId==='settings')minimizeWindow();else if(appId==='browser')minimizeSafariWindow();else if(appId==='appstore')minimizeAppStoreWindow();else if(appId==='photobooth')minimizePhotoBoothWindow();else if(appId==='photos')minimizePhotosWindow();else if(appId==='calc')minimizeCalcWindow();else minimizeGenericWindow();}
+function restoreAppFromMinimize(appId){if(getStoreApp(appId)){openAppRoute(appId);return;}if(appId==='settings')restoreWindow();else if(appId==='browser')restoreSafariWindow();else if(appId==='appstore')restoreAppStoreWindow();else if(appId==='photobooth')restorePhotoBoothWindow();else if(appId==='photos')restorePhotosWindow();else if(appId==='calc')restoreCalcWindow();else restoreGenericWindow();}
+function minimizeAppFromDock(appId){if(getStoreApp(appId)){const w=getTargetWindow(appId);if(w)minimizeWin(w);return;}if(appId==='settings')minimizeWindow();else if(appId==='browser')minimizeSafariWindow();else if(appId==='appstore')minimizeAppStoreWindow();else if(appId==='photobooth')minimizePhotoBoothWindow();else if(appId==='photos')minimizePhotosWindow();else if(appId==='calc')minimizeCalcWindow();else minimizeGenericWindow();}
 
 function minimizeWin(winEl) {
     if (!winEl || winEl.classList.contains('minimize-anim')) return;
@@ -1594,15 +1858,38 @@ function minimizeWin(winEl) {
 
 function restoreWin(winEl) {
     if (!winEl) return;
-    winEl.classList.remove('force-hidden', 'minimize-anim');
-    winEl.style.display = 'flex';
-    winEl.style.transform = ''; 
-    winEl.classList.add('state-transition', 'open');
-    setTimeout(() => {
-        winEl.classList.remove('state-transition');
-        updateStatusBarColor();
-    }, 700);
+    /* reverse of the minimize "genie": start from the dock transform, then
+       animate back to place. Without this the window pops in instantly. */
+    const wasMinimized = winEl.classList.contains('minimize-anim');
+    winEl.classList.remove('force-hidden');
+    if (wasMinimized) {
+        const rect = winEl.getBoundingClientRect();
+        let tx = 0, ty = 0;
+        if (taskbar.classList.contains('vertical-left')) {
+            tx = -rect.left - rect.width;
+        } else if (taskbar.classList.contains('vertical-right')) {
+            tx = window.innerWidth - rect.left;
+        } else {
+            ty = window.innerHeight - rect.top;
+        }
+        winEl.style.display = 'flex';
+        winEl.style.transform = `translate(${tx}px, ${ty}px) scale(0.1)`;
+        /* two frames so the browser paints the minimized pose first */
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+            winEl.classList.remove('minimize-anim');
+            winEl.classList.add('state-transition', 'open');
+            winEl.style.transform = '';
+            setTimeout(() => winEl.classList.remove('state-transition'), 700);
+        }));
+    } else {
+        winEl.classList.remove('minimize-anim');
+        winEl.style.display = 'flex';
+        winEl.style.transform = '';
+        winEl.classList.add('state-transition', 'open');
+        setTimeout(() => winEl.classList.remove('state-transition'), 700);
+    }
     bringToFront(winEl);
+    setTimeout(() => updateStatusBarColor(), 700);
 }
 
 function closeWindow(winEl) {
@@ -1624,8 +1911,8 @@ function closeWindow(winEl) {
     }, 700);
 }
 
-function minimizePhotoBoothWindow(){ minimizeWin(photoboothWindow); if(photoboothWindow.classList.contains('fullscreen')){photoboothWindow.classList.remove('fullscreen');taskbar.classList.remove('fullscreen-hidden','fullscreen-show');document.body.classList.remove('fs-hidden','fs-reveal-top');deactivateFullscreenHotzones();} }
-function minimizePhotosWindow(){ minimizeWin(photosWindow); if(isPhFullscreen){isPhFullscreen=false;photosWindow.classList.remove('fullscreen');document.body.classList.remove('fs-hidden','fs-reveal-top');taskbar.classList.remove('fullscreen-hidden','fullscreen-show');deactivateFullscreenHotzones();} }
+function minimizePhotoBoothWindow(){ minimizeWin(photoboothWindow); if(photoboothWindow.classList.contains('fullscreen')){photoboothWindow.classList.remove('fullscreen');taskbar.classList.remove('fullscreen-hidden','fullscreen-show');document.body.classList.remove('fs-hidden','fs-reveal-top');deactivateFullscreenHotzones();} syncFullscreenChrome(); }
+function minimizePhotosWindow(){ minimizeWin(photosWindow); if(isPhFullscreen){isPhFullscreen=false;photosWindow.classList.remove('fullscreen');document.body.classList.remove('fs-hidden','fs-reveal-top');taskbar.classList.remove('fullscreen-hidden','fullscreen-show');deactivateFullscreenHotzones();} syncFullscreenChrome(); }
 function minimizeGenericWindow(){ minimizeWin(genericWindow); }
 function restorePhotoBoothWindow(){ restoreWin(photoboothWindow); }
 function restorePhotosWindow(){ restoreWin(photosWindow); }
@@ -1637,14 +1924,14 @@ function restoreCalcWindow(){ restoreWin(calcWindow); }
 function updateCalcDisplay(){$('calc-display').textContent=calcExpr;}
 function handleCalcInput(action,val){if(calcResetNext&&action==='num'){calcExpr="0";calcResetNext=false;}else if(calcResetNext&&action==='op'){calcResetNext=false;}if(action==='num'){if(calcExpr==="0")calcExpr=val;else calcExpr+=val;}else if(action==='op'){if(['+','-','*','/'].includes(calcExpr.slice(-1))){calcExpr=calcExpr.slice(0,-1)+val;}else{calcExpr+=val;}}else if(action==='dot'){const parts=calcExpr.split(/[\+\-\*\/]/);if(!parts[parts.length-1].includes('.'))calcExpr+='.';}else if(action==='clear'){calcExpr="0";calcResetNext=false;}else if(action==='backspace'){calcExpr=calcExpr.length>1?calcExpr.slice(0,-1):"0";}else if(action==='percent'){const parts=calcExpr.split(/[\+\-\*\/]/);if(!parts[parts.length-1].includes('%'))calcExpr+='%';}else if(action==='posneg'){const parts=calcExpr.split(/([\+\-\*\/])/);let last=parts[parts.length-1];if(last!==''){if(last.startsWith('-'))last=last.slice(1);else last='-'+last;parts[parts.length-1]=last;calcExpr=parts.join('');}}else if(action==='equals'){try{let evalExpr=calcExpr.replace(/%/g,'/100');let result=Function('"use strict";return ('+evalExpr+')')();if(result!==undefined&&!isNaN(result)){calcExpr=String(parseFloat(result.toFixed(10)));calcResetNext=true;}}catch(e){calcExpr="Error";calcResetNext=true;}}updateCalcDisplay();}
 function toggleLaunchpad(){const lp=$('launchpad-overlay');const grid=$('launchpad-grid');if(!lp.classList.contains('open')){renderLaunchpadGrid();lp.classList.add('open');requestAnimationFrame(()=>{requestAnimationFrame(()=>{document.querySelectorAll('.launchpad-item').forEach(item=>{item.classList.remove('lp-hidden');});});});}else{document.querySelectorAll('.launchpad-item').forEach(item=>{item.classList.add('lp-hidden');});setTimeout(()=>{lp.classList.remove('open');},300);}}
-function getAppIconUrl(appId){const app=systemApps.find(a=>a.id===appId);if(!app)return'';const match=app.iconHtml.match(/src="([^"]+)"/);return match?match[1]:'';}
-function renderLaunchpadGrid(){const grid=$('launchpad-grid');grid.innerHTML='';launchpadGridOccupancy={};loadLpFolders();const cellW=130,cellH=140,gap=20;const savedPositions=JSON.parse(localStorage.getItem('os_launchpad_positions')||'{}');const items=[];systemApps.filter(a=>a.id!=='launchpad').forEach(app=>items.push({type:'app',id:app.id,name:app.name}));Object.entries(lpFolders).forEach(([fid,f])=>items.push({type:'folder',id:fid,name:f.name,apps:f.apps}));items.forEach((item,idx)=>{const el=document.createElement('div');el.className='launchpad-item lp-hidden';const itemKey=item.type==='folder'?'folder_'+item.id:'app_'+item.id;el.setAttribute('data-lp-item-key',itemKey);if(item.type==='app'){const iconUrl=getAppIconUrl(item.id);el.innerHTML=`<img src="${iconUrl}"><span>${item.name}</span>`;}else{const miniApps=item.apps.slice(0,9).map(appId=>{const url=getAppIconUrl(appId);return url?`<img src="${url}">`:'';}).join('');el.classList.add('folder-item');el.innerHTML=`<div class="launchpad-folder-icon">${miniApps}</div><span>${item.name}</span>`;}let col,row;if(savedPositions[itemKey]){[col,row]=savedPositions[itemKey].split(',').map(Number);}else{col=idx%7;row=Math.floor(idx/7);}col=Math.max(0,Math.min(6,col));row=Math.max(0,Math.min(4,row));while(launchpadGridOccupancy[`${col},${row}`]){col++;if(col>6){col=0;row++;}}el.style.left=`${col*(cellW+gap)}px`;el.style.top=`${row*(cellH+gap)}px`;launchpadGridOccupancy[`${col},${row}`]=itemKey;if($('launchpad-overlay').classList.contains('open'))el.classList.remove('lp-hidden');setupLaunchpadItemDragEvent(el,cellW,cellH,gap);grid.appendChild(el);});}
+function getAppIconUrl(appId){const app=getAnyApp(appId);if(!app)return'';if(app.icon)return app.icon;const match=(app.iconHtml||'').match(/src="([^"]+)"/);return match?match[1]:'';}
+function renderLaunchpadGrid(){const grid=$('launchpad-grid');grid.innerHTML='';launchpadGridOccupancy={};loadLpFolders();const cellW=130,cellH=140,gap=20;const savedPositions=JSON.parse(localStorage.getItem('os_launchpad_positions')||'{}');const items=[];systemApps.filter(a=>a.id!=='launchpad').forEach(app=>items.push({type:'app',id:app.id,name:app.name}));installedApps.forEach(id=>{const sa=getStoreApp(id);if(sa)items.push({type:'app',id:sa.id,name:sa.name});});Object.entries(lpFolders).forEach(([fid,f])=>items.push({type:'folder',id:fid,name:f.name,apps:f.apps}));items.forEach((item,idx)=>{const el=document.createElement('div');el.className='launchpad-item lp-hidden';const itemKey=item.type==='folder'?'folder_'+item.id:'app_'+item.id;el.setAttribute('data-lp-item-key',itemKey);if(item.type==='app'){const iconUrl=getAppIconUrl(item.id);el.innerHTML=`<img src="${iconUrl}"><span>${item.name}</span>`;}else{const miniApps=item.apps.slice(0,9).map(appId=>{const url=getAppIconUrl(appId);return url?`<img src="${url}">`:'';}).join('');el.classList.add('folder-item');el.innerHTML=`<div class="launchpad-folder-icon">${miniApps}</div><span>${item.name}</span>`;}let col,row;if(savedPositions[itemKey]){[col,row]=savedPositions[itemKey].split(',').map(Number);}else{col=idx%7;row=Math.floor(idx/7);}col=Math.max(0,Math.min(6,col));row=Math.max(0,Math.min(4,row));while(launchpadGridOccupancy[`${col},${row}`]){col++;if(col>6){col=0;row++;}}el.style.left=`${col*(cellW+gap)}px`;el.style.top=`${row*(cellH+gap)}px`;launchpadGridOccupancy[`${col},${row}`]=itemKey;if($('launchpad-overlay').classList.contains('open'))el.classList.remove('lp-hidden');setupLaunchpadItemDragEvent(el,cellW,cellH,gap);grid.appendChild(el);});}
 function findNearestFreeGridCellLP(startCellX,startCellY){let radius=1;while(radius<10){for(let x=-radius;x<=radius;x++){for(let y=-radius;y<=radius;y++){if(Math.abs(x)!==radius&&Math.abs(y)!==radius)continue;const checkX=startCellX+x,checkY=startCellY+y;if(checkX>=0&&checkX<7&&checkY>=0&&checkY<5){if(!launchpadGridOccupancy[`${checkX},${checkY}`])return{x:checkX,y:checkY};}}}radius++;}return{x:startCellX,y:startCellY+1};}
 function showLpFolderBox(col,row){const box=$('lp-folder-preview-box');box.style.left=`${col*(130+20)-10}px`;box.style.top=`${row*(140+20)-10}px`;box.classList.add('visible');}
 function hideLpFolderBox(){$('lp-folder-preview-box').classList.remove('visible');}
 function createLpFolder(item1Key,item2Key){const folderId='fldr_'+Date.now();const apps=[];if(item1Key.startsWith('app_'))apps.push(item1Key.replace('app_',''));if(item2Key.startsWith('app_'))apps.push(item2Key.replace('app_',''));lpFolders[folderId]={name:'Folder',apps:apps};const cell1=Object.keys(launchpadGridOccupancy).find(k=>launchpadGridOccupancy[k]===item1Key);const cell2=Object.keys(launchpadGridOccupancy).find(k=>launchpadGridOccupancy[k]===item2Key);if(cell1)delete launchpadGridOccupancy[cell1];if(cell2)delete launchpadGridOccupancy[cell2];if(cell2)launchpadGridOccupancy[cell2]='folder_'+folderId;saveLpFolders();saveLaunchpadPositions();renderLaunchpadGrid();}
 function addAppToFolder(appKey,folderKey){const appId=appKey.replace('app_','');const folderId=folderKey.replace('folder_','');if(!lpFolders[folderId])return;if(!lpFolders[folderId].apps.includes(appId)){lpFolders[folderId].apps.push(appId);}const cell=Object.keys(launchpadGridOccupancy).find(k=>launchpadGridOccupancy[k]===appKey);if(cell)delete launchpadGridOccupancy[cell];saveLpFolders();saveLaunchpadPositions();renderLaunchpadGrid();}
-function openLpFolder(folderId){lpOpenFolderId=folderId;const folder=lpFolders[folderId];if(!folder)return;const view=$('lp-folder-view');const nameDisp=$('lp-folder-name-display');const grid=$('lp-folder-apps-grid');nameDisp.textContent=folder.name;grid.innerHTML='';folder.apps.forEach(appId=>{const app=systemApps.find(a=>a.id===appId);if(!app)return;const url=app.iconHtml.match(/src="([^"]+)"/)[1];const el=document.createElement('div');el.className='lp-folder-app-item';el.setAttribute('data-app-id',appId);el.innerHTML=`<img src="${url}"><span>${app.name}</span>`;setupLpFolderAppDragEvent(el,appId,folderId);grid.appendChild(el);});$('lp-folder-backdrop').classList.add('open');view.classList.add('open');}
+function openLpFolder(folderId){lpOpenFolderId=folderId;const folder=lpFolders[folderId];if(!folder)return;const view=$('lp-folder-view');const nameDisp=$('lp-folder-name-display');const grid=$('lp-folder-apps-grid');nameDisp.textContent=folder.name;grid.innerHTML='';folder.apps.forEach(appId=>{const url=getAppIconUrl(appId);const app=getAnyApp(appId);if(!url||!app)return;const el=document.createElement('div');el.className='lp-folder-app-item';el.setAttribute('data-app-id',appId);el.innerHTML=`<img src="${url}"><span>${app.name}</span>`;setupLpFolderAppDragEvent(el,appId,folderId);grid.appendChild(el);});$('lp-folder-backdrop').classList.add('open');view.classList.add('open');}
 function closeLpFolder(){lpOpenFolderId=null;$('lp-folder-view').classList.remove('open');$('lp-folder-backdrop').classList.remove('open');$('lp-folder-name-edit').classList.remove('active');}
 function setupLpFolderAppDragEvent(appEl,appId,folderId){let startX,startY,isDragging=false;let ghostEl=null;appEl.addEventListener('mousedown',(e)=>{e.stopPropagation();if(e.button!==0)return;startX=e.clientX;startY=e.clientY;isDragging=false;const moveHandler=(ev)=>{const dx=ev.clientX-startX;const dy=ev.clientY-startY;if(Math.abs(dx)>5||Math.abs(dy)>5){if(!isDragging){isDragging=true;appEl.style.opacity='0.3';ghostEl=appEl.cloneNode(true);ghostEl.style.cssText=`position:fixed; z-index:10002; pointer-events:none; transform:translate(-50%,-50%) scale(1.1); opacity:0.8; width:70px; height:70px;`;ghostEl.querySelector('span').style.display='none';document.body.appendChild(ghostEl);}if(ghostEl){ghostEl.style.left=ev.clientX+'px';ghostEl.style.top=ev.clientY+'px';}const folderGrid=$('lp-folder-apps-grid');const items=folderGrid.querySelectorAll('.lp-folder-app-item');items.forEach(item=>{if(item===appEl)return;const rect=item.getBoundingClientRect();if(ev.clientX>=rect.left&&ev.clientX<=rect.right&&ev.clientY>=rect.top&&ev.clientY<=rect.bottom){if(ev.clientX<rect.left+rect.width/2){if(item.previousElementSibling!==appEl)folderGrid.insertBefore(appEl,item);}else{if(item.nextElementSibling!==appEl)folderGrid.insertBefore(appEl,item.nextSibling);}}});}};const upHandler=(ev)=>{window.removeEventListener('mousemove',moveHandler);window.removeEventListener('mouseup',upHandler);appEl.style.opacity='1';if(ghostEl)ghostEl.remove();if(isDragging){const folderView=$('lp-folder-view');const rect=folderView.getBoundingClientRect();if(ev.clientX<rect.left||ev.clientX>rect.right||ev.clientY<rect.top||ev.clientY>rect.bottom){lpFolders[folderId].apps=lpFolders[folderId].apps.filter(id=>id!==appId);if(lpFolders[folderId].apps.length===0){delete lpFolders[folderId];closeLpFolder();const folderCell=Object.keys(launchpadGridOccupancy).find(k=>launchpadGridOccupancy[k]==='folder_'+folderId);if(folderCell)delete launchpadGridOccupancy[folderCell];}else{saveLpFolders();openLpFolder(folderId);}const freeCell=findNearestFreeGridCellLP(0,0);launchpadGridOccupancy[`${freeCell.x},${freeCell.y}`]='app_'+appId;saveLaunchpadPositions();renderLaunchpadGrid();}else{const folderGrid=$('lp-folder-apps-grid');const newOrder=[];folderGrid.querySelectorAll('.lp-folder-app-item').forEach(item=>{const id=item.getAttribute('data-app-id');if(id)newOrder.push(id);});lpFolders[folderId].apps=newOrder;saveLpFolders();renderLaunchpadGrid();}}else{handleTaskbarIconClick(appId);closeLpFolder();toggleLaunchpad();}};window.addEventListener('mousemove',moveHandler);window.addEventListener('mouseup',upHandler);e.preventDefault();});}
 function initLaunchpadFolderHandlers(){$('lp-folder-backdrop').addEventListener('click',closeLpFolder);const nameDisp=$('lp-folder-name-display');const nameEdit=$('lp-folder-name-edit');const nameInput=$('lp-folder-name-input');nameDisp.addEventListener('contextmenu',(e)=>{e.preventDefault();if(!lpOpenFolderId)return;nameInput.value=lpFolders[lpOpenFolderId].name;nameEdit.classList.add('active');nameInput.focus();});nameInput.addEventListener('input',(e)=>{if(!lpOpenFolderId)return;lpFolders[lpOpenFolderId].name=e.target.value;nameDisp.textContent=e.target.value;saveLpFolders();renderLaunchpadGrid();});$('lp-folder-name-clear').addEventListener('click',()=>{if(!lpOpenFolderId)return;nameInput.value='';lpFolders[lpOpenFolderId].name='';nameDisp.textContent='';saveLpFolders();renderLaunchpadGrid();});}
@@ -1742,7 +2029,9 @@ function setupDockItemDragEvent(el,appId){let startX,startY,isDragging=false,gho
 function showDockContextMenu(el, appId, x, y, isLaunchpad = false) {
     currentContextMenuAppId = appId;
     currentContextMenuEl = el;
-    const win = getTargetWindow(appId);
+    /* store apps: getTargetWindow would lazily CREATE a window — for the
+       menu we only want to know whether one already exists */
+    const win = getStoreApp(appId) ? document.querySelector(`.window.open[data-app-id="${appId}"]`) : getTargetWindow(appId);
     const isOpen = win && win.classList.contains('open') && !win.classList.contains('minimize-anim');
 
     const loginApps = JSON.parse(localStorage.getItem('os_login_apps') || '[]');
@@ -1751,7 +2040,7 @@ function showDockContextMenu(el, appId, x, y, isLaunchpad = false) {
     const menu = $('dock-context-menu');
     menu.innerHTML = `
         <div class="dock-context-item" id="cm-open-quit">${isOpen ? (shiftPressed ? 'Force Quit' : 'Quit') : 'Open'}</div>
-        ${['browser', 'generic', 'files', 'settings', 'appstore'].includes(appId) ? '<div class="dock-context-item" id="cm-new-window">New Window</div>' : ''}
+        ${['browser', 'generic', 'files', 'settings', 'appstore', 'calc', 'photobooth'].includes(appId) ? '<div class="dock-context-item" id="cm-new-window">New Window</div>' : ''}
         <div class="dock-context-item" id="cm-add-dock">Add to Dock</div>
         <div class="dock-context-item" id="cm-login">Open on login <span class="dock-context-check">${isOpenOnLogin ? '✓' : ''}</span></div>
         ${isLaunchpad ? '<div class="dock-context-item" id="cm-make-folder">Make folder</div>' : ''}
@@ -1807,26 +2096,30 @@ function showDockContextMenu(el, appId, x, y, isLaunchpad = false) {
 function createNewWindow(appId) {
     const baseWindow = getTargetWindow(appId);
     if (!baseWindow) return;
-    
+
     const clone = baseWindow.cloneNode(true);
     const newId = `${baseWindow.id}-clone-${Date.now()}`;
     clone.id = newId;
     clone.setAttribute('data-app-id', appId);
     clone.setAttribute('data-desktop', currentDesktop);
     clone.classList.remove('fullscreen', 'minimize-anim', 'force-hidden', 'open', 'state-transition');
-    clone.style.cssText = ''; 
+    clone.style.cssText = '';
     clone.style.display = 'flex';
     clone.style.width = baseWindow.style.width || '600px';
     clone.style.height = baseWindow.style.height || '400px';
     clone.style.left = (parseFloat(baseWindow.style.left || 200) + 40) + 'px';
     clone.style.top = (parseFloat(baseWindow.style.top || 80) + 40) + 'px';
-    
-    clone.querySelectorAll('[id]').forEach(el => {
-        el.id = el.id + '-clone-' + Date.now();
-    });
-    
+
+    /* fresh media elements so a clone never shares stream/canvas state */
+    clone.querySelectorAll('iframe').forEach(f => { f.src = f.getAttribute('src') || f.src; });
+    clone.querySelectorAll('video').forEach(v => { v.srcObject = null; });
+
     desktop.appendChild(clone);
-    
+
+    /* root-scoped $ so listeners bind to elements INSIDE this clone */
+    const q = (sel) => clone.querySelector(sel);
+    const qa = (sel) => clone.querySelectorAll(sel);
+
     clone.querySelector('.btn-close').addEventListener('click', (e) => {
         e.stopPropagation();
         closeWindow(clone);
@@ -1840,9 +2133,9 @@ function createNewWindow(appId) {
     clone.querySelector('.btn-expand').addEventListener('click', (e) => {
         e.stopPropagation();
         if (e.shiftKey || shiftPressed) maximizeWindow(clone);
-        else { clone.classList.toggle('fullscreen'); updateStatusBarColor(); }
+        else { clone.classList.add('state-transition'); clone.classList.toggle('fullscreen'); setTimeout(()=>clone.classList.remove('state-transition'),700); updateStatusBarColor(); syncFullscreenChrome(); }
     });
-    
+
     initWindowDragging(clone, {
         get left() { return parseFloat(clone.style.left); },
         set left(v) { clone.style.left = v + 'px'; },
@@ -1854,32 +2147,173 @@ function createNewWindow(appId) {
         set height(v) { clone.style.height = v + 'px'; }
     });
 
+    /* ------- per-app wiring: same behaviour as the primary window ------- */
+    if (appId === 'calc') {
+        const display = q('#calc-display');
+        const expr = { v: '0', reset: false };
+        const update = () => { display.textContent = expr.v; };
+        const input = (action, val) => {
+            if (expr.reset && action === 'num') { expr.v = '0'; expr.reset = false; }
+            else if (expr.reset && action === 'op') { expr.reset = false; }
+            if (action === 'num') { if (expr.v === '0') expr.v = val; else expr.v += val; }
+            else if (action === 'op') { if (['+','-','*','/'].includes(expr.v.slice(-1))) expr.v = expr.v.slice(0, -1) + val; else expr.v += val; }
+            else if (action === 'dot') { const p = expr.v.split(/[\+\-\*\/]/); if (!p[p.length - 1].includes('.')) expr.v += '.'; }
+            else if (action === 'clear') { expr.v = '0'; expr.reset = false; }
+            else if (action === 'backspace') { expr.v = expr.v.length > 1 ? expr.v.slice(0, -1) : '0'; }
+            else if (action === 'percent') { const p = expr.v.split(/[\+\-\*\/]/); if (!p[p.length - 1].includes('%')) expr.v += '%'; }
+            else if (action === 'posneg') { const p = expr.v.split(/([\+\-\*\/])/); let last = p[p.length - 1]; if (last !== '') { if (last.startsWith('-')) last = last.slice(1); else last = '-' + last; p[p.length - 1] = last; expr.v = p.join(''); } }
+            else if (action === 'equals') {
+                try {
+                    let evalExpr = expr.v.replace(/%/g, '/100');
+                    let result = Function('"use strict";return (' + evalExpr + ')')();
+                    if (result !== undefined && !isNaN(result)) { expr.v = String(parseFloat(result.toFixed(10))); expr.reset = true; }
+                } catch (err) { expr.v = 'Error'; expr.reset = true; }
+            }
+            update();
+        };
+        qa('#calc-grid .calc-btn').forEach(btn => btn.addEventListener('click', () => input(btn.getAttribute('data-action'), btn.getAttribute('data-val'))));
+        clone.addEventListener('keydown', (e) => {
+            if (/[0-9]/.test(e.key)) { e.preventDefault(); input('num', e.key); }
+            else if (['+','-','*','/'].includes(e.key)) { e.preventDefault(); input('op', e.key); }
+            else if (e.key === '.') { e.preventDefault(); input('dot'); }
+            else if (e.key === 'Enter' || e.key === '=') { e.preventDefault(); input('equals'); }
+            else if (e.key === 'Backspace') { e.preventDefault(); input('backspace'); }
+            else if (e.key === 'Escape') { e.preventDefault(); input('clear'); }
+        });
+    }
+    if (appId === 'appstore') {
+        const headerLabel = q('#appstore-pane-header-label');
+        qa('[data-appstore-tab]').forEach(item => {
+            item.addEventListener('click', function () {
+                qa('[data-appstore-tab]').forEach(i => i.classList.remove('active'));
+                this.classList.add('active');
+                const targetTab = this.getAttribute('data-appstore-tab');
+                if (headerLabel) headerLabel.textContent = this.querySelector('.nav-label').textContent;
+                qa('.settings-pane-content').forEach(pane => pane.classList.remove('active'));
+                if (targetTab) q(`#appstore-pane-${targetTab}`).classList.add('active');
+            });
+        });
+        initAppStoreList(q('#appstore-play-list'));
+    }
+    /* ---- Safari clone: full independent tab engine ---- */
+    if (appId === 'browser') {
+        const tabsEl = q('#safari-tabs');
+        const webview = q('#safari-webview');
+        const startPage = q('#safari-start-page');
+        const input = q('#safari-search-input');
+        const blocked = q('#safari-blocked-overlay');
+        if (tabsEl && webview) {
+            let tabs = [{ id: 1, title: 'New Tab', url: '', icon: '' }];
+            let active = 1, nextId = 2;
+            const domain = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return u; } };
+            const favicon = (u) => { try { return 'https://www.google.com/s2/favicons?domain=' + new URL(u).hostname; } catch (e) { return ''; } };
+            const renderTabs = () => {
+                tabsEl.querySelectorAll('.safari-tab,.safari-new-tab-btn').forEach(el => el.remove());
+                tabs.forEach(tab => {
+                    const el = document.createElement('div');
+                    el.className = 'safari-tab' + (tab.id === active ? ' active' : '');
+                    const iconHtml = tab.icon ? `<img src="${tab.icon}" onerror="this.style.display='none'">` : '<span style="font-size:9px;color:var(--text-sub);">●</span>';
+                    el.innerHTML = `<div class="safari-tab-icon">${iconHtml}</div><div class="safari-tab-title">${tab.title}</div><div class="safari-tab-close">×</div>`;
+                    el.addEventListener('click', (ev) => {
+                        if (ev.target.classList.contains('safari-tab-close')) { ev.stopPropagation(); closeTab(tab.id); }
+                        else switchTab(tab.id);
+                    });
+                    tabsEl.appendChild(el);
+                });
+                const btn = document.createElement('button');
+                btn.className = 'safari-new-tab-btn';
+                btn.textContent = '+';
+                btn.addEventListener('click', (ev) => { ev.stopPropagation(); newTab(); });
+                tabsEl.appendChild(btn);
+            };
+            const showUrl = (url) => {
+                if (url) { webview.src = url; input.value = url; if (startPage) startPage.style.display = 'none'; }
+                else { webview.src = 'about:blank'; input.value = ''; if (startPage) startPage.style.display = 'flex'; if (blocked) blocked.style.display = 'none'; }
+            };
+            const newTab = (url) => {
+                const tab = { id: nextId++, title: url ? domain(url) : 'New Tab', url: url || '', icon: url ? favicon(url) : '' };
+                tabs.push(tab); active = tab.id;
+                renderTabs(); showUrl(tab.url);
+            };
+            const switchTab = (id) => {
+                active = id;
+                const tab = tabs.find(t => t.id === id); if (!tab) return;
+                renderTabs(); showUrl(tab.url);
+            };
+            const closeTab = (id) => {
+                const idx = tabs.findIndex(t => t.id === id); if (idx === -1) return;
+                tabs.splice(idx, 1);
+                if (!tabs.length) { newTab(); return; }
+                if (active === id) active = tabs[Math.min(idx, tabs.length - 1)].id;
+                renderTabs(); showUrl((tabs.find(t => t.id === active) || {}).url || '');
+            };
+            input.addEventListener('keydown', (ev) => {
+                if (ev.key !== 'Enter') return;
+                ev.preventDefault();
+                let u = input.value.trim(); if (!u) return;
+                if (!/^https?:\/\//i.test(u)) u = u.includes('.') && !u.includes(' ') ? 'https://' + u : 'https://www.google.com/search?q=' + encodeURIComponent(u);
+                const tab = tabs.find(t => t.id === active); if (tab) { tab.url = u; tab.title = domain(u); tab.icon = favicon(u); }
+                renderTabs(); showUrl(u);
+            });
+            const backBtn = q('#safari-back-btn');
+            if (backBtn) backBtn.addEventListener('click', () => { try { webview.contentWindow.history.back(); } catch (e) {} });
+            const menuBtn = q('#safari-menu-btn');
+            const menuPanel = q('#safari-menu-panel');
+            if (menuBtn && menuPanel) {
+                menuBtn.addEventListener('click', (ev) => { ev.stopPropagation(); menuPanel.classList.toggle('open'); });
+                menuPanel.addEventListener('click', (ev) => {
+                    const item = ev.target.closest('[data-action]'); if (!item) return;
+                    const act = item.getAttribute('data-action');
+                    if (act === 'new-tab') newTab();
+                    if (act === 'reload') { const tab = tabs.find(t => t.id === active); if (tab && tab.url) webview.src = tab.url; }
+                    menuPanel.classList.remove('open');
+                });
+            }
+            renderTabs();
+        }
+    }
+    /* ---- Settings clone: working navigation panes ---- */
+    if (appId === 'settings') {
+        const navItems = qa('.settings-nav-item');
+        const headerLabel = q('#pane-tab-header-label');
+        const paneSel = (tab) => q(`#pane-${tab}`);
+        navItems.forEach(item => {
+            item.addEventListener('click', function (ev) {
+                ev.stopPropagation();
+                navItems.forEach(i => i.classList.remove('active'));
+                this.classList.add('active');
+                const tab = this.getAttribute('data-tab');
+                qa('.settings-pane-content').forEach(pane => pane.classList.remove('active'));
+                const pane = paneSel(tab);
+                if (pane) pane.classList.add('active');
+                if (headerLabel) headerLabel.textContent = (this.querySelector('.nav-label') || {}).textContent || tab;
+            });
+        });
+        const acct = q('#user-account-btn');
+        if (acct) acct.addEventListener('click', (ev) => { ev.stopPropagation(); const tab = paneSel('general'); if (tab) { qa('.settings-pane-content').forEach(p => p.classList.remove('active')); tab.classList.add('active'); } });
+    }
+    /* ---- Finder / generic clones: links open Safari ---- */
+    if (appId === 'files' || appId === 'messages' || appId === 'photobooth') {
+        qa('a[href],.mock-link').forEach(link => {
+            link.addEventListener('click', (ev) => {
+                const href = link.getAttribute('href') || '';
+                if (href.startsWith('http')) { ev.preventDefault(); ev.stopPropagation(); openSafariWithUrl(href); bringToFront(safariWindow); }
+            });
+        });
+        if (appId === 'photobooth') {
+            const video = q('#pb-video');
+            if (video) { video.srcObject = null; video.removeAttribute('src'); }
+            qa('.pb-mode-btn').forEach(btn => btn.addEventListener('click', () => { qa('.pb-mode-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); }));
+        }
+    }
+
     requestAnimationFrame(() => {
         clone.classList.add('state-transition', 'open');
         bringToFront(clone);
         setTimeout(() => clone.classList.remove('state-transition'), 700);
     });
-    
-    updateStatusBarColor();
-}
 
-function closeWindow(winEl) {
-    if (!winEl) return;
-    winEl.classList.add('state-transition');
-    winEl.classList.remove('open', 'fullscreen', 'minimize-anim', 'maximized');
-    
-    const nextWin = Array.from(document.querySelectorAll('.window.open:not(.minimize-anim):not(.force-hidden)')).filter(w => w.style.display !== 'none' && w !== winEl).sort((a,b) => parseInt(b.style.zIndex||0) - parseInt(a.style.zIndex||0))[0];
-    if (nextWin) {
-        bringToFront(nextWin);
-    } else {
-        updateStatusBarColor();
-    }
-    
-    setTimeout(() => {
-        winEl.classList.remove('state-transition');
-        winEl.style.display = 'none';
-        updateStatusBarColor();
-    }, 700);
+    updateStatusBarColor();
 }
 
 function closeDockContextMenu() {
@@ -1902,7 +2336,8 @@ document.addEventListener('keyup', (e) => {
     if (e.key === 'Shift') { shiftPressed = false; updateExpandButtons(); if (currentContextMenuAppId) updateContextMenuState(); }
 });
 function updateContextMenuState() {
-    const win = getTargetWindow(currentContextMenuAppId);
+    const appId = currentContextMenuAppId;
+    const win = (appId && getStoreApp(appId)) ? document.querySelector(`.window.open[data-app-id="${appId}"]`) : getTargetWindow(appId);
     const isOpen = win && win.classList.contains('open') && !win.classList.contains('minimize-anim');
     const item = $('cm-open-quit');
     if (!item) return;
@@ -1957,8 +2392,8 @@ function makeLpFolder(appId, el) {
     $('dock-done-btn').style.display = 'none';
     showNotification('Folders saved');
 });
-function addToDock(appId,insertBeforeEl=null){const app=systemApps.find(a=>a.id===appId);if(!app)return;const tw=document.createElement('div');tw.innerHTML=app.iconHtml;const ti=tw.firstElementChild;ti.id=`launch-${appId}-app`;ti.classList.add('dock-snapping');if(appId==='launchpad'){ti.addEventListener('click',(e)=>{e.stopPropagation();handleTaskbarIconClick(appId);});}else{setupDockItemDragEvent(ti,appId);}applyDockFlip(()=>{if(insertBeforeEl)taskbar.insertBefore(ti,insertBeforeEl);else taskbar.appendChild(ti);});saveTaskbarOrder();updateDockIndicators();}
-const settingsAppWindow=$('app-settings-window'),settingsAppSidebar=$('app-settings-sidebar'),winCloseBtn=$('win-close-btn'),winMinBtn=$('win-min-btn'),winExpandBtn=$('win-expand-btn'),topHotzone=$('top-hotzone'),bottomHotzone=$('bottom-hotzone');let isFullscreen=false,winLeft=200,winTop=80,winWidth=800,winHeight=550,minWidth=500,minHeight=400;function initWindowMetrics(){winLeft=window.innerWidth*0.15;winTop=window.innerHeight*0.12;winWidth=window.innerWidth*0.7;winHeight=window.innerHeight*0.72;applyWindowMetrics();}function applyWindowMetrics(){settingsAppWindow.style.left=`${winLeft}px`;settingsAppWindow.style.top=`${winTop}px`;settingsAppWindow.style.width=`${winWidth}px`;settingsAppWindow.style.height=`${winHeight}px`;}function minimizeWindow(){ minimizeWin(settingsAppWindow); if(isFullscreen){isFullscreen=false;settingsAppWindow.classList.remove('fullscreen');taskbar.classList.remove('fullscreen-hidden','fullscreen-show');document.body.classList.remove('fs-hidden','fs-reveal-top');deactivateFullscreenHotzones();}else taskbar.classList.remove('fullscreen-hidden'); }
+function addToDock(appId,insertBeforeEl=null){let app=systemApps.find(a=>a.id===appId);if(!app){const sa=getStoreApp(appId);if(sa&&isAppInstalled(appId))app={id:sa.id,name:sa.name,iconHtml:storeAppIconHtml(sa)};}if(!app)return;const tw=document.createElement('div');tw.innerHTML=app.iconHtml;const ti=tw.firstElementChild;ti.id=`launch-${appId}-app`;ti.classList.add('dock-snapping');if(appId==='launchpad'){ti.addEventListener('click',(e)=>{e.stopPropagation();handleTaskbarIconClick(appId);});}else{setupDockItemDragEvent(ti,appId);}applyDockFlip(()=>{if(insertBeforeEl)taskbar.insertBefore(ti,insertBeforeEl);else taskbar.appendChild(ti);});saveTaskbarOrder();updateDockIndicators();}
+const settingsAppWindow=$('app-settings-window'),settingsAppSidebar=$('app-settings-sidebar'),winCloseBtn=$('win-close-btn'),winMinBtn=$('win-min-btn'),winExpandBtn=$('win-expand-btn'),topHotzone=$('top-hotzone'),bottomHotzone=$('bottom-hotzone');let isFullscreen=false,winLeft=200,winTop=80,winWidth=800,winHeight=550,minWidth=500,minHeight=400;function initWindowMetrics(){winLeft=window.innerWidth*0.15;winTop=window.innerHeight*0.12;winWidth=window.innerWidth*0.7;winHeight=window.innerHeight*0.72;applyWindowMetrics();}function applyWindowMetrics(){settingsAppWindow.style.left=`${winLeft}px`;settingsAppWindow.style.top=`${winTop}px`;settingsAppWindow.style.width=`${winWidth}px`;settingsAppWindow.style.height=`${winHeight}px`;}function minimizeWindow(){ minimizeWin(settingsAppWindow); if(isFullscreen){isFullscreen=false;settingsAppWindow.classList.remove('fullscreen');taskbar.classList.remove('fullscreen-hidden','fullscreen-show');document.body.classList.remove('fs-hidden','fs-reveal-top');deactivateFullscreenHotzones();}else taskbar.classList.remove('fullscreen-hidden'); syncFullscreenChrome(); }
 function restoreWindow(){ restoreWin(settingsAppWindow); if(isFullscreen){taskbar.classList.add('fullscreen-hidden');document.body.classList.add('fs-hidden');activateFullscreenHotzones();} }
 winCloseBtn.addEventListener('click',(e)=>{e.stopPropagation();closeWindow(settingsAppWindow);isFullscreen=false;taskbar.classList.remove('fullscreen-hidden','fullscreen-show');document.body.classList.remove('fs-hidden','fs-reveal-top');deactivateFullscreenHotzones();});winMinBtn.addEventListener('click',(e)=>{e.stopPropagation();minimizeWindow();});
 winExpandBtn.addEventListener('click',(e) => {
@@ -1971,7 +2406,90 @@ winExpandBtn.addEventListener('click',(e) => {
         setTimeout(() => settingsAppWindow.classList.remove('state-transition'), 700);
     }
 });
-function toggleFullscreen(winEl,getFs,setFs){if(!getFs()){winEl.classList.add('fullscreen');taskbar.classList.add('fullscreen-hidden');document.body.classList.add('fs-hidden');setFs(true);activateFullscreenHotzones();}else{winEl.classList.remove('fullscreen');taskbar.classList.remove('fullscreen-hidden','fullscreen-show');document.body.classList.remove('fs-hidden','fs-reveal-top');setFs(false);deactivateFullscreenHotzones();}updateStatusBarColor();}function activateFullscreenHotzones(){topHotzone.style.display='block';bottomHotzone.style.display='block';topHotzone.style.pointerEvents='auto';bottomHotzone.style.pointerEvents='auto';}function deactivateFullscreenHotzones(){topHotzone.style.display='none';bottomHotzone.style.display='none';topHotzone.style.pointerEvents='none';bottomHotzone.style.pointerEvents='none';}let dragState={active:false,type:null,startX:0,startY:0,startLeft:0,startTop:0,startWidth:0,startHeight:0,winState:null,el:null};function initWindowDragging(winEl,stateObj){winEl.querySelectorAll('.window-titlebar,.safari-top-ui,.settings-sidebar,.settings-drag-zone').forEach(zone=>{zone.addEventListener('mousedown',(e)=>{if(winEl.classList.contains('fullscreen')||e.target.closest('.window-controls')||isSplitViewActive||isExposeActive||isAppExposeActive||e.target.closest('input')||e.target.closest('.settings-nav-item')||e.target.closest('.settings-search-bar'))return;dragState.active=true;dragState.type='drag';dragState.el=winEl;dragState.startX=e.clientX;dragState.startY=e.clientY;dragState.startLeft=stateObj.left||parseFloat(winEl.style.left);dragState.startTop=stateObj.top||parseFloat(winEl.style.top);dragState.winState=stateObj;winEl.classList.remove('layout-transition','state-transition');bringToFront(winEl);});});winEl.querySelectorAll('.resize-handle').forEach(handle=>{handle.addEventListener('mousedown',(e)=>{if(winEl.classList.contains('fullscreen')||isSplitViewActive||isExposeActive||isAppExposeActive)return;dragState.active=true;dragState.type='resize-'+handle.getAttribute('data-handle');dragState.el=winEl;dragState.startX=e.clientX;dragState.startY=e.clientY;dragState.startLeft=stateObj.left||parseFloat(winEl.style.left);dragState.startTop=stateObj.top||parseFloat(winEl.style.top);dragState.startWidth=stateObj.width||parseFloat(winEl.style.width);dragState.startHeight=stateObj.height||parseFloat(winEl.style.height);dragState.winState=stateObj;e.preventDefault();});});}function initWindowManager(){initWindowDragging(settingsAppWindow,{get left(){return winLeft;},set left(v){winLeft=v;},get top(){return winTop;},set top(v){winTop=v;},get width(){return winWidth;},set width(v){winWidth=v;},get height(){return winHeight;},set height(v){winHeight=v;}});initWindowDragging(appstoreWindow,{get left(){return asLeft;},set left(v){asLeft=v;},get top(){return asTop;},set top(v){asTop=v;},get width(){return asWidth;},set width(v){asWidth=v;},get height(){return asHeight;},set height(v){asHeight=v;}});initWindowDragging(genericWindow,{get left(){return genLeft;},set left(v){genLeft=v;},get top(){return genTop;},set top(v){genTop=v;},get width(){return genWidth;},set width(v){genWidth=v;},get height(){return genHeight;},set height(v){genHeight=v;}});initWindowDragging(photoboothWindow,{get left(){return pbLeft;},set left(v){pbLeft=v;},get top(){return pbTop;},set top(v){pbTop=v;},get width(){return pbWidth;},set width(v){pbWidth=v;},get height(){return pbHeight;},set height(v){pbHeight=v;}});initWindowDragging(photosWindow,{get left(){return phLeft;},set left(v){phLeft=v;},get top(){return phTop;},set top(v){phTop=v;},get width(){return phWidth;},set width(v){phWidth=v;},get height(){return phHeight;},set height(v){phHeight=v;}});initWindowDragging(safariWindow,{get left(){return safLeft;},set left(v){safLeft=v;},get top(){return safTop;},set top(v){safTop=v;},get width(){return safWidth;},set width(v){safWidth=v;},get height(){return safHeight;},set height(v){safHeight=v;}});initWindowDragging(calcWindow,{get left(){return calcLeft;},set left(v){calcLeft=v;},get top(){return calcTop;},set top(v){calcTop=v;},get width(){return calcWidth;},set width(v){calcWidth=v;},get height(){return calcHeight;},set height(v){calcHeight=v;}});window.addEventListener('mousemove',(e)=>{if(!dragState.active)return;const{type,startX,startY,startLeft,startTop,startWidth,startHeight,winState,el}=dragState;if(type==='drag'){let newLeft=startLeft+(e.clientX-startX);let newTop=startTop+(e.clientY-startY);newTop=Math.max(28,newTop);newLeft=Math.max(-el.offsetWidth+100,newLeft);newLeft=Math.min(window.innerWidth-100,newLeft);winState.left=newLeft;winState.top=newTop;el.style.left=`${newLeft}px`;el.style.top=`${newTop}px`;if(el.id!=='app-calc-window'){if(e.clientY<=28)showSnapPreview('full');else if(e.clientX<=5)showSnapPreview('left');else if(e.clientX>=window.innerWidth-5)showSnapPreview('right');else hideSnapPreview();}}else if(type.startsWith('resize-')){const dir=type.replace('resize-','');const dx=e.clientX-startX,dy=e.clientY-startY;if(dir.includes('e')){winState.width=Math.max(300,startWidth+dx);}if(dir.includes('s')){winState.height=Math.max(200,startHeight+dy);}if(dir.includes('w')){let newW=startWidth-dx;if(newW>=300){winState.width=newW;winState.left=startLeft+dx;}}if(dir.includes('n')){let newH=startHeight-dy;if(newH>=200){winState.height=newH;winState.top=Math.max(28,startTop+dy);}}el.style.left=`${winState.left}px`;el.style.top=`${winState.top}px`;el.style.width=`${winState.width}px`;el.style.height=`${winState.height}px`;}});window.addEventListener('mouseup',(e)=>{if(!dragState.active)return;const snap=$('snap-preview');if(snap.style.display==='block'&&dragState.el.id!=='app-calc-window'){applyWindowSnap(dragState.el,dragState.winState,snap.className);hideSnapPreview();}dragState.active=false;dragState.el=null;updateStatusBarColor();});}function showSnapPreview(type){const sp=$('snap-preview');sp.className=type;sp.style.display='block';}function hideSnapPreview(){$('snap-preview').style.display='none';}function applyWindowSnap(winEl,stateObj,snapClass){winEl.classList.add('layout-transition');if(snapClass.includes('full')){stateObj.left=0;stateObj.top=28;stateObj.width=window.innerWidth;stateObj.height=window.innerHeight-28;}else if(snapClass.includes('left')){stateObj.left=0;stateObj.top=28;stateObj.width=window.innerWidth/2;stateObj.height=window.innerHeight-28;}else if(snapClass.includes('right')){stateObj.left=window.innerWidth/2;stateObj.top=28;stateObj.width=window.innerWidth/2;stateObj.height=window.innerHeight-28;}winEl.style.left=`${stateObj.left}px`;winEl.style.top=`${stateObj.top}px`;winEl.style.width=`${stateObj.width}px`;winEl.style.height=`${stateObj.height}px`;setTimeout(()=>winEl.classList.remove('layout-transition'),400);}
+function toggleFullscreen(winEl,getFs,setFs){if(!getFs()){winEl.classList.add('fullscreen');setFs(true);}else{winEl.classList.remove('fullscreen');winEl.classList.remove('reveal-top');setFs(false);}updateStatusBarColor();syncFullscreenChrome();}function activateFullscreenHotzones(){}function deactivateFullscreenHotzones(){}
+/* ============ central fullscreen chrome ============
+   Any window with the .fullscreen class hides the dock and the status bar.
+   Moving the mouse to the top edge reveals the window's title bar (and the
+   status bar); moving it to the bottom edge (or screen sides for vertical
+   docks) reveals the dock. Works over iframes: the fixed hotzones sit above
+   everything and forward mousemove to the reveal logic. */
+function fsTopWindow(){
+    /* the fullscreen window the user is interacting with = the topmost one */
+    const fss=Array.from(document.querySelectorAll('.window.fullscreen.open'))
+        .filter(w=>!w.classList.contains('minimize-anim'))
+        .sort((a,b)=>parseInt(b.style.zIndex||0)-parseInt(a.style.zIndex||0));
+    return fss[0]||null;
+}
+function syncFullscreenChrome(){
+    const anyFs=!!fsTopWindow();
+    if(anyFs){
+        document.body.classList.add('fs-hidden');
+        document.body.classList.remove('fs-reveal-top');
+        taskbar.classList.add('fullscreen-hidden');
+        taskbar.classList.remove('fullscreen-show');
+        topHotzone.style.display='block';
+        bottomHotzone.style.display='block';
+    }else{
+        document.body.classList.remove('fs-hidden','fs-reveal-top');
+        taskbar.classList.remove('fullscreen-hidden','fullscreen-show');
+        document.querySelectorAll('.window.fullscreen').forEach(w=>w.classList.remove('reveal-top'));
+        topHotzone.style.display='none';
+        bottomHotzone.style.display='none';
+    }
+}
+function fsRevealChrome(x,y){
+    const win=fsTopWindow();
+    if(!win)return;
+    let nearTop=y<=8;
+    const isDockLeft=taskbar.classList.contains('vertical-left');
+    const isDockRight=taskbar.classList.contains('vertical-right');
+    const isDockBottom=!isDockLeft&&!isDockRight;
+    let nearDock=false;
+    if(isDockLeft)nearDock=x<=8;
+    else if(isDockRight)nearDock=x>=window.innerWidth-8;
+    else nearDock=y>=window.innerHeight-8;
+    /* while the dock (or title bar) is already on screen, keep it shown until
+       the mouse leaves its neighborhood — same behaviour as macOS */
+    if(!nearTop&&!taskbar.classList.contains('fullscreen-show')){
+        const tRect=taskbar.getBoundingClientRect();
+        if(x>=tRect.left-24&&x<=tRect.right+24&&y>=tRect.top-24&&y<=tRect.bottom+24)nearDock=true;
+    }
+    if(!nearTop&&win.classList.contains('reveal-top')&&y<=40)nearTop=true;
+    if(nearTop){
+        document.body.classList.remove('fs-hidden');
+        document.body.classList.add('fs-reveal-top');
+        win.classList.add('reveal-top');
+    }else{
+        document.body.classList.add('fs-hidden');
+        document.body.classList.remove('fs-reveal-top');
+        document.querySelectorAll('.window.fullscreen').forEach(w=>w.classList.remove('reveal-top'));
+    }
+    taskbar.classList.toggle('fullscreen-show',nearDock);
+}
+/* the hotzones must work even when the mouse is over a fullscreen iframe:
+   a 3px invisible strip at the top/bottom screen edges */
+topHotzone.addEventListener('mousemove',(e)=>fsRevealChrome(e.clientX,e.clientY));
+bottomHotzone.addEventListener('mousemove',(e)=>fsRevealChrome(e.clientX,e.clientY));
+document.addEventListener('mousemove',(e)=>{
+    const ccOpen=$('control-center').classList.contains('open');
+    const lpOpen=$('launchpad-overlay').classList.contains('open');
+    if(ccOpen||lpOpen){
+        document.body.classList.remove('fs-hidden');
+        document.body.classList.add('fs-reveal-top');
+        taskbar.classList.remove('fullscreen-hidden');
+        taskbar.classList.add('fullscreen-show');
+        return;
+    }
+    if(!fsTopWindow()){
+        if(document.body.classList.contains('fs-hidden')||taskbar.classList.contains('fullscreen-hidden')||taskbar.classList.contains('fullscreen-show')){
+            document.body.classList.remove('fs-hidden','fs-reveal-top');
+            taskbar.classList.remove('fullscreen-hidden','fullscreen-show');
+            document.querySelectorAll('.window.fullscreen').forEach(w=>w.classList.remove('reveal-top'));
+        }
+        return;
+    }
+    fsRevealChrome(e.clientX,e.clientY);
+});let dragState={active:false,type:null,startX:0,startY:0,startLeft:0,startTop:0,startWidth:0,startHeight:0,winState:null,el:null};function initWindowDragging(winEl,stateObj){winEl.querySelectorAll('.window-titlebar,.safari-top-ui,.settings-sidebar,.settings-drag-zone').forEach(zone=>{zone.addEventListener('mousedown',(e)=>{if(winEl.classList.contains('fullscreen')||e.target.closest('.window-controls')||isSplitViewActive||isExposeActive||isAppExposeActive||e.target.closest('input')||e.target.closest('.settings-nav-item')||e.target.closest('.settings-search-bar'))return;dragState.active=true;dragState.type='drag';dragState.el=winEl;dragState.startX=e.clientX;dragState.startY=e.clientY;dragState.startLeft=stateObj.left||parseFloat(winEl.style.left);dragState.startTop=stateObj.top||parseFloat(winEl.style.top);dragState.winState=stateObj;winEl.classList.remove('layout-transition','state-transition');bringToFront(winEl);});});winEl.querySelectorAll('.resize-handle').forEach(handle=>{handle.addEventListener('mousedown',(e)=>{if(winEl.classList.contains('fullscreen')||isSplitViewActive||isExposeActive||isAppExposeActive)return;dragState.active=true;dragState.type='resize-'+handle.getAttribute('data-handle');dragState.el=winEl;dragState.startX=e.clientX;dragState.startY=e.clientY;dragState.startLeft=stateObj.left||parseFloat(winEl.style.left);dragState.startTop=stateObj.top||parseFloat(winEl.style.top);dragState.startWidth=stateObj.width||parseFloat(winEl.style.width);dragState.startHeight=stateObj.height||parseFloat(winEl.style.height);dragState.winState=stateObj;e.preventDefault();});});}function initWindowManager(){initWindowDragging(settingsAppWindow,{get left(){return winLeft;},set left(v){winLeft=v;},get top(){return winTop;},set top(v){winTop=v;},get width(){return winWidth;},set width(v){winWidth=v;},get height(){return winHeight;},set height(v){winHeight=v;}});initWindowDragging(appstoreWindow,{get left(){return asLeft;},set left(v){asLeft=v;},get top(){return asTop;},set top(v){asTop=v;},get width(){return asWidth;},set width(v){asWidth=v;},get height(){return asHeight;},set height(v){asHeight=v;}});initWindowDragging(genericWindow,{get left(){return genLeft;},set left(v){genLeft=v;},get top(){return genTop;},set top(v){genTop=v;},get width(){return genWidth;},set width(v){genWidth=v;},get height(){return genHeight;},set height(v){genHeight=v;}});initWindowDragging(photoboothWindow,{get left(){return pbLeft;},set left(v){pbLeft=v;},get top(){return pbTop;},set top(v){pbTop=v;},get width(){return pbWidth;},set width(v){pbWidth=v;},get height(){return pbHeight;},set height(v){pbHeight=v;}});initWindowDragging(photosWindow,{get left(){return phLeft;},set left(v){phLeft=v;},get top(){return phTop;},set top(v){phTop=v;},get width(){return phWidth;},set width(v){phWidth=v;},get height(){return phHeight;},set height(v){phHeight=v;}});initWindowDragging(safariWindow,{get left(){return safLeft;},set left(v){safLeft=v;},get top(){return safTop;},set top(v){safTop=v;},get width(){return safWidth;},set width(v){safWidth=v;},get height(){return safHeight;},set height(v){safHeight=v;}});initWindowDragging(calcWindow,{get left(){return calcLeft;},set left(v){calcLeft=v;},get top(){return calcTop;},set top(v){calcTop=v;},get width(){return calcWidth;},set width(v){calcWidth=v;},get height(){return calcHeight;},set height(v){calcHeight=v;}});window.addEventListener('mousemove',(e)=>{if(!dragState.active)return;const{type,startX,startY,startLeft,startTop,startWidth,startHeight,winState,el}=dragState;if(type==='drag'){let newLeft=startLeft+(e.clientX-startX);let newTop=startTop+(e.clientY-startY);newTop=Math.max(28,newTop);newLeft=Math.max(-el.offsetWidth+100,newLeft);newLeft=Math.min(window.innerWidth-100,newLeft);winState.left=newLeft;winState.top=newTop;el.style.left=`${newLeft}px`;el.style.top=`${newTop}px`;if(el.id!=='app-calc-window'){if(e.clientY<=28)showSnapPreview('full');else if(e.clientX<=5)showSnapPreview('left');else if(e.clientX>=window.innerWidth-5)showSnapPreview('right');else hideSnapPreview();}}else if(type.startsWith('resize-')){const dir=type.replace('resize-','');const dx=e.clientX-startX,dy=e.clientY-startY;if(dir.includes('e')){winState.width=Math.max(300,startWidth+dx);}if(dir.includes('s')){winState.height=Math.max(200,startHeight+dy);}if(dir.includes('w')){let newW=startWidth-dx;if(newW>=300){winState.width=newW;winState.left=startLeft+dx;}}if(dir.includes('n')){let newH=startHeight-dy;if(newH>=200){winState.height=newH;winState.top=Math.max(28,startTop+dy);}}el.style.left=`${winState.left}px`;el.style.top=`${winState.top}px`;el.style.width=`${winState.width}px`;el.style.height=`${winState.height}px`;}});window.addEventListener('mouseup',(e)=>{if(!dragState.active)return;const snap=$('snap-preview');if(snap.style.display==='block'&&dragState.el.id!=='app-calc-window'){applyWindowSnap(dragState.el,dragState.winState,snap.className);hideSnapPreview();}dragState.active=false;dragState.el=null;updateStatusBarColor();});}function showSnapPreview(type){const sp=$('snap-preview');sp.className=type;sp.style.display='block';}function hideSnapPreview(){$('snap-preview').style.display='none';}function applyWindowSnap(winEl,stateObj,snapClass){winEl.classList.add('layout-transition');if(snapClass.includes('full')){stateObj.left=0;stateObj.top=28;stateObj.width=window.innerWidth;stateObj.height=window.innerHeight-28;}else if(snapClass.includes('left')){stateObj.left=0;stateObj.top=28;stateObj.width=window.innerWidth/2;stateObj.height=window.innerHeight-28;}else if(snapClass.includes('right')){stateObj.left=window.innerWidth/2;stateObj.top=28;stateObj.width=window.innerWidth/2;stateObj.height=window.innerHeight-28;}winEl.style.left=`${stateObj.left}px`;winEl.style.top=`${stateObj.top}px`;winEl.style.width=`${stateObj.width}px`;winEl.style.height=`${stateObj.height}px`;setTimeout(()=>winEl.classList.remove('layout-transition'),400);}
 
 function maximizeWindow(winEl) {
     if (winEl.classList.contains('maximized')) {
@@ -2008,7 +2526,6 @@ function maximizeWindow(winEl) {
     }
 }
 
-document.addEventListener('mousemove',(e)=>{const anyFs=isFullscreen||isSafFullscreen||isAppstoreFullscreen||isPhFullscreen;let ccOpen=$('control-center').classList.contains('open');let lpOpen=$('launchpad-overlay').classList.contains('open');if(!anyFs&&!ccOpen&&!lpOpen){document.body.classList.remove('fs-hidden','fs-reveal-top');taskbar.classList.remove('fullscreen-hidden','fullscreen-show');document.querySelectorAll('.window.fullscreen').forEach(w=>w.classList.remove('reveal-top'));return;}if(ccOpen||lpOpen){document.body.classList.remove('fs-hidden');document.body.classList.add('fs-reveal-top');taskbar.classList.remove('fullscreen-hidden');taskbar.classList.add('fullscreen-show');return;}const x=e.clientX,y=e.clientY;let showTopUI=false,showTaskbar=false;const isDockLeft=taskbar.classList.contains('vertical-left');const isDockRight=taskbar.classList.contains('vertical-right');const isDockBottom=!isDockLeft&&!isDockRight;if(y<5)showTopUI=true;if(y<160){if((isFullscreen&&settingsAppWindow.classList.contains('reveal-top'))||(isAppstoreFullscreen&&appstoreWindow.classList.contains('reveal-top'))||(isSafFullscreen&&safariWindow.classList.contains('reveal-top'))||(isPhFullscreen&&photosWindow.classList.contains('reveal-top'))){showTopUI=true;}}if(showTopUI){document.body.classList.remove('fs-hidden');document.body.classList.add('fs-reveal-top');if(isFullscreen)settingsAppWindow.classList.add('reveal-top');if(isAppstoreFullscreen)appstoreWindow.classList.add('reveal-top');if(isSafFullscreen&&!safariMenuOpen)safariWindow.classList.add('reveal-top');if(isPhFullscreen)photosWindow.classList.add('reveal-top');}else{document.body.classList.add('fs-hidden');document.body.classList.remove('fs-reveal-top');document.querySelectorAll('.window.fullscreen').forEach(w=>w.classList.remove('reveal-top'));}if(isDockLeft&&x<15)showTaskbar=true;else if(isDockRight&&x>window.innerWidth-15)showTaskbar=true;else if(isDockBottom&&y>window.innerHeight-15)showTaskbar=true;if(taskbar.classList.contains('fullscreen-show')){const tRect=taskbar.getBoundingClientRect();if(x>=tRect.left-20&&x<=tRect.right+20&&y>=tRect.top-20&&y<=tRect.bottom+20)showTaskbar=true;if(isDockLeft&&x<100)showTaskbar=true;else if(isDockRight&&x>window.innerWidth-100)showTaskbar=true;else if(isDockBottom&&y>window.innerHeight-100)showTaskbar=true;}taskbar.classList.toggle('fullscreen-show',showTaskbar);});
 
 const appstoreWindow=$('app-appstore-window'),appstoreAppSidebar=$('app-appstore-sidebar'),appstoreHeaderLabel=$('appstore-pane-header-label');let asLeft=150,asTop=80,asWidth=850,asHeight=550,isAppstoreFullscreen=false;function initAppStoreWindow(){appstoreWindow.style.left=`${asLeft}px`;appstoreWindow.style.top=`${asTop}px`;appstoreWindow.style.width=`${asWidth}px`;appstoreWindow.style.height=`${asHeight}px`;$('appstore-close-btn').addEventListener('click',(e)=>{e.stopPropagation();closeWindow(appstoreWindow);isAppstoreFullscreen=false;taskbar.classList.remove('fullscreen-hidden','fullscreen-show');document.body.classList.remove('fs-hidden','fs-reveal-top');deactivateFullscreenHotzones();});$('appstore-min-btn').addEventListener('click',(e)=>{e.stopPropagation();minimizeAppStoreWindow();});
     $('appstore-expand-btn').addEventListener('click', (e) => {
@@ -2016,13 +2533,41 @@ const appstoreWindow=$('app-appstore-window'),appstoreAppSidebar=$('app-appstore
         if (e.shiftKey || shiftPressed) maximizeWindow(appstoreWindow);
         else { appstoreWindow.classList.add('state-transition'); toggleFullscreen(appstoreWindow,()=>isAppstoreFullscreen,(v)=>isAppstoreFullscreen=v); setTimeout(()=>appstoreWindow.classList.remove('state-transition'),700); }
     });
-    document.querySelectorAll('[data-appstore-tab]').forEach(item=>{item.addEventListener('click',function(){document.querySelectorAll('[data-appstore-tab]').forEach(i=>i.classList.remove('active'));this.classList.add('active');const targetTab=this.getAttribute('data-appstore-tab');appstoreHeaderLabel.textContent=this.querySelector('.nav-label').textContent;document.querySelectorAll('#app-appstore-main .settings-pane-content').forEach(pane=>pane.classList.remove('active'));if(targetTab)document.getElementById(`appstore-pane-${targetTab}`).classList.add('active');});});}function minimizeAppStoreWindow(){ minimizeWin(appstoreWindow); if(isAppstoreFullscreen){isAppstoreFullscreen=false;appstoreWindow.classList.remove('fullscreen');taskbar.classList.remove('fullscreen-hidden','fullscreen-show');document.body.classList.remove('fs-hidden','fs-reveal-top');deactivateFullscreenHotzones();} }function restoreAppStoreWindow(){ restoreWin(appstoreWindow); if(isAppstoreFullscreen){taskbar.classList.add('fullscreen-hidden');document.body.classList.add('fs-hidden');activateFullscreenHotzones();} }
+    document.querySelectorAll('[data-appstore-tab]').forEach(item=>{item.addEventListener('click',function(){document.querySelectorAll('[data-appstore-tab]').forEach(i=>i.classList.remove('active'));this.classList.add('active');const targetTab=this.getAttribute('data-appstore-tab');appstoreHeaderLabel.textContent=this.querySelector('.nav-label').textContent;document.querySelectorAll('#app-appstore-main .settings-pane-content').forEach(pane=>pane.classList.remove('active'));if(targetTab)document.getElementById(`appstore-pane-${targetTab}`).classList.add('active');});});
+    initAppStoreList($('appstore-play-list'));}function minimizeAppStoreWindow(){ minimizeWin(appstoreWindow); if(isAppstoreFullscreen){isAppstoreFullscreen=false;appstoreWindow.classList.remove('fullscreen');taskbar.classList.remove('fullscreen-hidden','fullscreen-show');document.body.classList.remove('fs-hidden','fs-reveal-top');deactivateFullscreenHotzones();} syncFullscreenChrome(); }function restoreAppStoreWindow(){ restoreWin(appstoreWindow); if(isAppstoreFullscreen){taskbar.classList.add('fullscreen-hidden');document.body.classList.add('fs-hidden');activateFullscreenHotzones();} }
+
+/* ---- App Store "Play" list: icon left, name right, blue Install/Open pill ---- */
+function initAppStoreList(listEl){
+    if(!listEl) return;
+    listEl.innerHTML='';
+    storeApps.forEach(app=>{
+        const row=document.createElement('div');
+        row.className='appstore-play-row';
+        const installed=isAppInstalled(app.id);
+        row.innerHTML=`<img class="appstore-play-icon" src="${app.icon}" alt="${app.name}"><div style="flex:1;min-width:0;"><div class="appstore-play-name">${app.name}</div><div class="appstore-play-desc">${app.desc||''}</div></div><button class="appstore-install-btn${installed?' installed':''}" data-store-app="${app.id}">${installed?'Open':'Install'}</button>`;
+        row.querySelector('.appstore-install-btn').addEventListener('click',(e)=>{
+            e.stopPropagation();
+            if(!isAppInstalled(app.id)){
+                installedApps.push(app.id);
+                persistInstalledApps();
+                e.target.textContent='Open';
+                e.target.classList.add('installed');
+                showNotification(`${app.name} installed`);
+                renderLaunchpadGrid();
+            } else {
+                openAppRoute(app.id);
+                bringToFront(getTargetWindow(app.id));
+            }
+        });
+        listEl.appendChild(row);
+    });
+}
 
 const genericWindow=$('app-generic-window'),genericAppTitle=$('generic-app-title');let genLeft=220,genTop=150,genWidth=600,genHeight=450;function initGenericAppWindows(){genericWindow.style.left=`${genLeft}px`;genericWindow.style.top=`${genTop}px`;genericWindow.style.width=`${genWidth}px`;genericWindow.style.height=`${genHeight}px`;$('generic-close-btn').addEventListener('click',()=>{closeWindow(genericWindow);});$('generic-min-btn').addEventListener('click',(e)=>{e.stopPropagation();minimizeGenericWindow();});
     $('generic-expand-btn').addEventListener('click', (e) => {
         e.stopPropagation();
         if (e.shiftKey || shiftPressed) maximizeWindow(genericWindow);
-        else { genericWindow.classList.toggle('fullscreen'); updateStatusBarColor(); }
+        else { genericWindow.classList.add('state-transition'); genericWindow.classList.toggle('fullscreen'); setTimeout(()=>genericWindow.classList.remove('state-transition'),700); updateStatusBarColor(); syncFullscreenChrome(); }
     });
 }function openGenericAppWindow(appId){const appMetadata=systemApps.find(a=>a.id===appId);genericAppTitle.textContent=appMetadata?appMetadata.name:'Application';document.querySelector('#app-generic-window .window-title-text').textContent=appMetadata?appMetadata.name:'Application';genericWindow.classList.remove('force-hidden');genericWindow.style.display='flex';genericWindow.classList.remove('minimize-anim');genericWindow.classList.add('open');updateStatusBarColor();}
 
@@ -2677,6 +3222,17 @@ paneWallpaperInput.addEventListener('change',(e)=>{
                 const rect = w.getBoundingClientRect();
                 const scaleX = 140 / window.innerWidth;
                 const scaleY = 80 / window.innerHeight;
+                /* thumbnails are dead previews: strip every id and window-state
+                   class so getElementById / .window.open queries never resolve
+                   to these phantom clones (they used to hijack real windows
+                   after visiting Mission Control, breaking the apps) */
+                wClone.removeAttribute('id');
+                wClone.removeAttribute('data-app-id');
+                wClone.removeAttribute('data-desktop');
+                wClone.classList.remove('open', 'window', 'expose-win', 'minimize-anim', 'force-hidden', 'fullscreen', 'maximized');
+                wClone.classList.add('mc-window-thumb');
+                wClone.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
+                wClone.querySelectorAll('iframe, video, canvas, audio').forEach(el => el.replaceWith(el.cloneNode()));
                 wClone.style.position = 'absolute';
                 wClone.style.left = (rect.left * scaleX) + 'px';
                 wClone.style.top = (rect.top * scaleY) + 'px';
@@ -2714,6 +3270,10 @@ paneWallpaperInput.addEventListener('change',(e)=>{
                 const rect = thumb.getBoundingClientRect();
                 const clone = thumb.cloneNode(true);
                 clone.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
+                /* the flyout clone contains mc-window-thumb previews — make sure
+                   nothing inside it still matches .window.open either */
+                clone.querySelectorAll('.window.open').forEach(el => el.classList.remove('window', 'open'));
+                clone.querySelectorAll('iframe, video, canvas, audio').forEach(el => el.replaceWith(el.cloneNode()));
                 clone.style.position = 'fixed';
                 clone.style.left = rect.left + 'px';
                 clone.style.top = rect.top + 'px';
@@ -2816,7 +3376,7 @@ paneWallpaperInput.addEventListener('change',(e)=>{
         $('pb-expand-btn').addEventListener('click', (e) => {
             e.stopPropagation();
             if (e.shiftKey || shiftPressed) maximizeWindow(photoboothWindow);
-            else { photoboothWindow.classList.toggle('fullscreen'); updateStatusBarColor(); }
+            else { photoboothWindow.classList.add('state-transition'); photoboothWindow.classList.toggle('fullscreen'); setTimeout(()=>photoboothWindow.classList.remove('state-transition'),700); updateStatusBarColor(); syncFullscreenChrome(); }
         });
         $('pb-photo-btn').addEventListener('click',()=>{document.querySelectorAll('.pb-mode-btn').forEach(b=>b.classList.remove('active'));$('pb-photo-btn').classList.add('active');});
         $('pb-video-btn').addEventListener('click',()=>{document.querySelectorAll('.pb-mode-btn').forEach(b=>b.classList.remove('active'));$('pb-video-btn').classList.add('active');});
@@ -2899,10 +3459,12 @@ paneWallpaperInput.addEventListener('change',(e)=>{
             e.stopPropagation();
             if (e.shiftKey || shiftPressed) maximizeWindow(photosWindow);
             else {
+                photosWindow.classList.add('state-transition');
                 photosWindow.classList.toggle('fullscreen');
                 isPhFullscreen=photosWindow.classList.contains('fullscreen');
-                if(isPhFullscreen){activateFullscreenHotzones();taskbar.classList.add('fullscreen-hidden');document.body.classList.add('fs-hidden');}
-                else{document.body.classList.remove('fs-hidden','fs-reveal-top');taskbar.classList.remove('fullscreen-hidden','fullscreen-show');deactivateFullscreenHotzones();}
+                setTimeout(()=>photosWindow.classList.remove('state-transition'),700);
+                updateStatusBarColor();
+                syncFullscreenChrome();
             }
         });
         document.querySelectorAll('[data-photos-tab]').forEach(item=>{
@@ -2965,7 +3527,7 @@ paneWallpaperInput.addEventListener('change',(e)=>{
     function renderPhotosGrid(){const grid=$('photos-grid');if(!grid)return;grid.innerHTML='';const visibleMedia=photosMedia.filter(m=>!m.hidden&&!m.deleted);if(visibleMedia.length===0){grid.innerHTML='<p style="grid-column: 1 / -1; text-align: center; color: var(--text-sub); margin-top: 50px;">No photos or videos yet. Use Photo Booth to capture some!</p>';return;}visibleMedia.forEach((media)=>{const index=photosMedia.indexOf(media);const el=document.createElement('div');el.className='photo-grid-item';if(media.type==='photo'){el.innerHTML=`<img src="${media.src}">`;}else{el.innerHTML=`<video src="${media.src}" muted></video><div class="video-badge">▶</div>`;}el.addEventListener('click',()=>openPhotoDetail(index,'library'));grid.appendChild(el);});}
     function renderAlbums(){const grid=$('albums-grid');if(!grid)return;grid.innerHTML='';const hiddenItems=photosMedia.filter(m=>m.hidden&&!m.deleted);const deletedItems=photosMedia.filter(m=>m.deleted);const rdCard=document.createElement('div');rdCard.className='album-card';rdCard.innerHTML=`<div class="album-cover recently-deleted"><svg class="album-icon" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></div><div class="album-info"><div class="album-name">Recently Deleted</div><div class="album-count">${deletedItems.length} items</div></div>`;rdCard.onclick=()=>{$('password-prompt-input').value='';$('password-prompt-error').style.display='none';$('password-prompt-overlay').classList.add('open');$('password-prompt-input').focus();};grid.appendChild(rdCard);const hCard=document.createElement('div');hCard.className='album-card';const hCover=hiddenItems.length>0?hiddenItems[0].src:'';hCard.innerHTML=`<div class="album-cover" style="background-image:url('${hCover}')"></div><div class="album-info"><div class="album-name">Hidden</div><div class="album-count">${hiddenItems.length} items</div></div>`;hCard.onclick=()=>openAlbumView('Hidden',hiddenItems);grid.appendChild(hCard);photoAlbums.forEach(album=>{const items=photosMedia.filter(m=>m.albums.includes(album.id)&&!m.deleted);const card=document.createElement('div');card.className='album-card';const cover=items.length>0?items[0].src:'';card.innerHTML=`<div class="album-cover" style="background-image:url('${cover}')"></div><div class="album-info"><div class="album-name">${album.name}</div><div class="album-count">${items.length} items</div></div>`;card.onclick=()=>openAlbumView(album.name,items);grid.appendChild(card);});}
     function openAlbumView(name,items){$('photos-pane-collections').style.display='none';$('photos-pane-album').style.display='flex';$('album-view-title').textContent=name;const grid=$('album-photos-grid');grid.innerHTML='';if(name==='Recently Deleted'){items.forEach((media)=>{const index=photosMedia.indexOf(media);const el=document.createElement('div');el.className='photo-grid-item';if(media.type==='photo'){el.innerHTML=`<img src="${media.src}">`;}else{el.innerHTML=`<video src="${media.src}" muted></video><div class="video-badge">▶</div>`;}el.addEventListener('click',()=>{currentPhotoIndex=index;$('recover-prompt-overlay').classList.add('open');});grid.appendChild(el);});}else{items.forEach((media)=>{const index=photosMedia.indexOf(media);const el=document.createElement('div');el.className='photo-grid-item';if(media.type==='photo'){el.innerHTML=`<img src="${media.src}">`;}else{el.innerHTML=`<video src="${media.src}" muted></video><div class="video-badge">▶</div>`;}el.addEventListener('click',()=>openPhotoDetail(index,name));grid.appendChild(el);});}}
-    function openPhotoDetail(index,context){currentPhotoIndex=index;currentPhotoContext=context||'library';if(currentPhotoContext==='Recently Deleted'){$('recover-prompt-overlay').classList.add('open');return;}$('photos-pane-library').style.display='none';$('photos-pane-album').style.display='none';$('photos-pane-detail').style.display='flex';const media=photosMedia[index];const imgEl=$('photo-detail-img');const vidEl=$('photo-detail-video');imgEl.style.opacity=0;vidEl.style.opacity=0;setTimeout(()=>{if(media.type==='photo'){imgEl.src=media.src;imgEl.style.display='block';vidEl.style.display='none';vidEl.pause();}else{vidEl.src=media.src;vidEl.style.display='block';imgEl.style.display='none';}imgEl.style.opacity=1;vidEl.style.opacity=1;},300);updateDatePill(media.dateTaken);const strip=$('photo-strip');strip.innerHTML='';let visibleMedia;if(currentPhotoContext==='library')visibleMedia=photosMedia.filter(m=>!m.hidden&&!m.deleted);else if(currentPhotoContext==='Hidden')visibleMedia=photosMedia.filter(m=>m.hidden&&!m.deleted);else visibleMedia=photosMedia.filter(m=>m.albums.includes(currentPhotoContext)&&!m.deleted);visibleMedia.forEach((m)=>{const i=photosMedia.indexOf(m);const el=document.createElement('div');el.className='strip-item'+(i===index?' active':'');if(m.type==='photo'){el.innerHTML=`<img src="${m.src}">`;}else{el.innerHTML=`<video src="${m.src}" muted></video>`;}el.addEventListener('click',()=>openPhotoDetail(i,currentPhotoContext));strip.appendChild(el);});}
+    function openPhotoDetail(index,context){currentPhotoIndex=index;currentPhotoContext=context||'library';if(currentPhotoContext==='Recently Deleted'){$('recover-prompt-overlay').classList.add('open');return;}if(!photosMedia[index]){if(isSlideshowActive)stopSlideshow();return;}$('photos-pane-library').style.display='none';$('photos-pane-album').style.display='none';$('photos-pane-detail').style.display='flex';const media=photosMedia[index];const imgEl=$('photo-detail-img');const vidEl=$('photo-detail-video');imgEl.style.opacity=0;vidEl.style.opacity=0;setTimeout(()=>{if(media.type==='photo'){imgEl.src=media.src;imgEl.style.display='block';vidEl.style.display='none';vidEl.pause();}else{vidEl.src=media.src;vidEl.style.display='block';imgEl.style.display='none';}imgEl.style.opacity=1;vidEl.style.opacity=1;},300);updateDatePill(media.dateTaken);const strip=$('photo-strip');strip.innerHTML='';let visibleMedia;if(currentPhotoContext==='library')visibleMedia=photosMedia.filter(m=>!m.hidden&&!m.deleted);else if(currentPhotoContext==='Hidden')visibleMedia=photosMedia.filter(m=>m.hidden&&!m.deleted);else visibleMedia=photosMedia.filter(m=>m.albums.includes(currentPhotoContext)&&!m.deleted);visibleMedia.forEach((m)=>{const i=photosMedia.indexOf(m);const el=document.createElement('div');el.className='strip-item'+(i===index?' active':'');if(m.type==='photo'){el.innerHTML=`<img src="${m.src}">`;}else{el.innerHTML=`<video src="${m.src}" muted></video>`;}el.addEventListener('click',()=>openPhotoDetail(i,currentPhotoContext));strip.appendChild(el);});}
     function updateDatePill(dateTaken){const now=new Date();const taken=new Date(dateTaken);const diffDays=(now-taken)/(1000*60*60*24);let dayText='';if(diffDays<7){dayText=taken.toLocaleDateString(undefined,{weekday:'long'});}else{dayText=taken.toLocaleDateString(undefined,{month:'long',day:'numeric'});}const timeText=taken.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});$('photo-date-day').textContent=dayText;$('photo-date-time').textContent=timeText;$('photo-date-pill').style.display='block';}
     async function handleContextAction(action){$('photos-context-menu').classList.remove('open');const media=photosMedia[currentPhotoIndex];if(!media)return;switch(action){case'copy':if(media.type==='photo'){fetch(media.src).then(res=>res.blob()).then(blob=>{navigator.clipboard.write([new ClipboardItem({[blob.type]:blob})]).catch(()=>showNotification('Copy failed'));}).catch(()=>showNotification('Copy failed'));}break;case'duplicate':const dup=JSON.parse(JSON.stringify(media));dup.id='media_'+Date.now();photosMedia.splice(currentPhotoIndex+1,0,dup);await savePhotosMedia();renderPhotosGrid();showNotification('Duplicated');break;case'hide':media.hidden=true;await savePhotosMedia();showNotification('Hidden');$('photos-back-btn').click();break;case'slideshow':startSlideshow();break;case'add-to-album':openAddToAlbumModal();break;case'delete':media.deleted=true;await savePhotosMedia();showNotification('Moved to Recently Deleted');$('photos-back-btn').click();break;}}
     function openAddToAlbumModal(){const list=$('add-to-album-list');list.innerHTML='';if(photoAlbums.length===0){list.innerHTML='<p style="color: var(--text-sub); text-align: center;">No albums yet. Click + to create one.</p>';}else{photoAlbums.forEach(album=>{const items=photosMedia.filter(m=>m.albums.includes(album.id)&&!m.deleted);const cover=items.length>0?items[0].src:'';const item=document.createElement('div');item.className='album-list-item';item.innerHTML=`<div class="album-list-cover" style="background-image:url('${cover}')"></div><span>${album.name}</span>`;item.onclick=async()=>{const media=photosMedia[currentPhotoIndex];if(!media.albums.includes(album.id))media.albums.push(album.id);await savePhotosMedia();$('add-to-album-overlay').classList.remove('open');showNotification('Added to album');};list.appendChild(item);});}$('add-to-album-overlay').classList.add('open');}
@@ -2980,7 +3542,7 @@ paneWallpaperInput.addEventListener('change',(e)=>{
             else { safariWindow.classList.add('state-transition'); toggleFullscreen(safariWindow,()=>isSafFullscreen,(v)=>isSafFullscreen=v); setTimeout(()=>safariWindow.classList.remove('state-transition'),700); }
         });
         createNewTab();safariSearchInput.addEventListener('keydown',(e)=>{if(e.key==='Enter'){e.preventDefault();navigateTo(safariSearchInput.value.trim());safariSearchInput.blur();}});safariBackBtn.addEventListener('click',(e)=>{e.stopPropagation();goBack();});safariMenuBtn.addEventListener('click',(e)=>{e.stopPropagation();toggleSafariMenu();});safariMenuPanel.querySelectorAll('.safari-menu-item').forEach(item=>{item.addEventListener('click',(e)=>{e.stopPropagation();const action=item.getAttribute('data-action');handleSafariMenuAction(action);});});document.addEventListener('click',(e)=>{if(safariMenuOpen&&!safariMenuPanel.contains(e.target)&&e.target!==safariMenuBtn&&!safariMenuBtn.contains(e.target))toggleSafariMenu(false);});renderBookmarks();}
-    function minimizeSafariWindow(){ minimizeWin(safariWindow); if(isSafFullscreen){isSafFullscreen=false;safariWindow.classList.remove('fullscreen');taskbar.classList.remove('fullscreen-hidden','fullscreen-show');document.body.classList.remove('fs-hidden','fs-reveal-top');deactivateFullscreenHotzones();} }function restoreSafariWindow(){ restoreWin(safariWindow); if(isSafFullscreen){taskbar.classList.add('fullscreen-hidden');document.body.classList.add('fs-hidden');activateFullscreenHotzones();} }function toggleSafariMenu(force){safariMenuOpen=force!==undefined?force:!safariMenuOpen;if(safariMenuOpen){safariToolbar.classList.add('menu-active');safariMenuPanel.classList.add('open');}else{safariToolbar.classList.remove('menu-active');safariMenuPanel.classList.remove('open');}}
+    function minimizeSafariWindow(){ minimizeWin(safariWindow); if(isSafFullscreen){isSafFullscreen=false;safariWindow.classList.remove('fullscreen');taskbar.classList.remove('fullscreen-hidden','fullscreen-show');document.body.classList.remove('fs-hidden','fs-reveal-top');deactivateFullscreenHotzones();} syncFullscreenChrome(); }function restoreSafariWindow(){ restoreWin(safariWindow); if(isSafFullscreen){taskbar.classList.add('fullscreen-hidden');document.body.classList.add('fs-hidden');activateFullscreenHotzones();} }function toggleSafariMenu(force){safariMenuOpen=force!==undefined?force:!safariMenuOpen;if(safariMenuOpen){safariToolbar.classList.add('menu-active');safariMenuPanel.classList.add('open');}else{safariToolbar.classList.remove('menu-active');safariMenuPanel.classList.remove('open');}}
     function createNewTab(url){const tab={id:nextSafariTabId++,title:url?getDomainFromUrl(url):'New Tab',url:url||'',history:url?[url]:[],icon:url?getFaviconUrl(url):''};safariTabs.push(tab);activeSafariTabId=tab.id;renderTabs();const newTabEl=safariTabsContainer.querySelector(`[data-tab-id="${tab.id}"]`);if(newTabEl){newTabEl.classList.add('opening');requestAnimationFrame(()=>{requestAnimationFrame(()=>{newTabEl.classList.remove('opening');});});}if(url){safariWebview.src=url;safariSearchInput.value=url;safariStartPage.style.display='none';}else{safariWebview.src='about:blank';safariSearchInput.value='';safariStartPage.style.display='flex';safariBlockedOverlay.style.display='none';}}
     function closeTab(tabId){const idx=safariTabs.findIndex(t=>t.id===tabId);if(idx===-1)return;const tabEl=safariTabsContainer.querySelector(`[data-tab-id="${tabId}"]`);if(tabEl){tabEl.classList.add('closing');setTimeout(()=>{safariTabs.splice(idx,1);if(safariTabs.length===0){createNewTab();return;}if(activeSafariTabId===tabId){activeSafariTabId=safariTabs[Math.min(idx,safariTabs.length-1)].id;switchToTab(activeSafariTabId);}renderTabs();},300);}else{safariTabs.splice(idx,1);if(safariTabs.length===0){createNewTab();return;}if(activeSafariTabId===tabId){activeSafariTabId=safariTabs[Math.min(idx,safariTabs.length-1)].id;switchToTab(activeSafariTabId);}renderTabs();}}
     function switchToTab(tabId){const tab=safariTabs.find(t=>t.id===tabId);if(!tab)return;activeSafariTabId=tabId;if(tab.url){safariWebview.src=tab.url;safariSearchInput.value=tab.url;safariStartPage.style.display='none';safariBlockedOverlay.style.display='none';}else{safariWebview.src='about:blank';safariSearchInput.value='';safariStartPage.style.display='flex';safariBlockedOverlay.style.display='none';}renderTabs();}
@@ -3037,81 +3599,6 @@ paneWallpaperInput.addEventListener('change',(e)=>{
         });
     }
     
-    function createNewWindow(appId) {
-        const baseWindow = getTargetWindow(appId);
-        if (!baseWindow) return;
-        
-        const clone = baseWindow.cloneNode(true);
-        const newId = `${baseWindow.id}-clone-${Date.now()}`;
-        clone.id = newId;
-        clone.setAttribute('data-app-id', appId);
-        clone.setAttribute('data-desktop', currentDesktop);
-        clone.classList.remove('fullscreen', 'minimize-anim', 'force-hidden', 'open', 'state-transition');
-        clone.style.cssText = ''; 
-        clone.style.display = 'flex';
-        clone.style.width = baseWindow.style.width || '600px';
-        clone.style.height = baseWindow.style.height || '400px';
-        clone.style.left = (parseFloat(baseWindow.style.left || 200) + 40) + 'px';
-        clone.style.top = (parseFloat(baseWindow.style.top || 80) + 40) + 'px';
-        
-        clone.querySelectorAll('[id]').forEach(el => {
-            el.id = el.id + '-clone-' + Date.now();
-        });
-        
-        desktop.appendChild(clone);
-        
-        clone.querySelector('.btn-close').addEventListener('click', (e) => {
-            e.stopPropagation();
-            closeWindow(clone);
-        });
-        clone.querySelector('.btn-minimize').addEventListener('click', (e) => {
-            e.stopPropagation();
-            minimizeWin(clone);
-        });
-        clone.querySelector('.btn-expand').addEventListener('click', (e) => {
-            e.stopPropagation();
-            if (e.shiftKey || shiftPressed) maximizeWindow(clone);
-            else { clone.classList.toggle('fullscreen'); updateStatusBarColor(); }
-        });
-        
-        // Re-attach specific app listeners
-        if (appId === 'calc') {
-            clone.querySelectorAll('#calc-grid .calc-btn, .calc-btn').forEach(btn => btn.addEventListener('click', () => handleCalcInput(btn.getAttribute('data-action'), btn.getAttribute('data-val'))));
-        }
-        if (appId === 'appstore') {
-            const headerLabel = clone.querySelector('#appstore-pane-header-label');
-            clone.querySelectorAll('[data-appstore-tab]').forEach(item => {
-                item.addEventListener('click', function() {
-                    clone.querySelectorAll('[data-appstore-tab]').forEach(i => i.classList.remove('active'));
-                    this.classList.add('active');
-                    const targetTab = this.getAttribute('data-appstore-tab');
-                    if (headerLabel) headerLabel.textContent = this.querySelector('.nav-label').textContent;
-                    clone.querySelectorAll('#app-appstore-main .settings-pane-content').forEach(pane => pane.classList.remove('active'));
-                    if (targetTab) clone.querySelector(`#appstore-pane-${targetTab}`).classList.add('active');
-                });
-            });
-        }
-
-        initWindowDragging(clone, {
-            get left() { return parseFloat(clone.style.left); },
-            set left(v) { clone.style.left = v + 'px'; },
-            get top() { return parseFloat(clone.style.top); },
-            set top(v) { clone.style.top = v + 'px'; },
-            get width() { return parseFloat(clone.style.width); },
-            set width(v) { clone.style.width = v + 'px'; },
-            get height() { return parseFloat(clone.style.height); },
-            set height(v) { clone.style.height = v + 'px'; }
-        });
-
-        requestAnimationFrame(() => {
-            clone.classList.add('state-transition', 'open');
-            bringToFront(clone);
-            setTimeout(() => clone.classList.remove('state-transition'), 700);
-        });
-        
-        updateStatusBarColor();
-    }
-
     function openImageEditor(src, type, width=400, height=300) {
         const overlay = $('image-editor-overlay');
         const imgEl = $('img-editor-src');
