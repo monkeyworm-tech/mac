@@ -187,6 +187,18 @@ body.theme-dark .dock-placeholder{background-color:rgba(255,255,255,.2)}
 .webapp-view{position:relative;width:100%;height:100%;display:flex}
 .webapp-frame{flex:1;width:100%;height:100%;border:none;background:#fff}
 .theme-dark .webapp-frame{background:#1e1e1e}
+/* MuMu simulator windows: a tab strip under the title bar so the player can
+   switch between the device's home screen and its open apps */
+.window.mumu-sim-window .webapp-view{flex-direction:column}
+.mumu-tabs{display:flex;align-items:center;gap:6px;flex:0 0 34px;width:100%;padding:0 10px;background:var(--bg-sidebar);border-bottom:1px solid var(--border-color);overflow-x:auto;overflow-y:hidden}
+.mumu-tab{display:flex;align-items:center;gap:6px;height:24px;padding:0 10px 0 8px;border-radius:6px;font-size:.72rem;color:var(--text-main);cursor:pointer;white-space:nowrap;background:rgba(128,128,128,.12);border:1px solid transparent;transition:background-color .15s,border-color .15s;flex:0 0 auto}
+.mumu-tab:hover{background:rgba(128,128,128,.2)}
+.mumu-tab.active{background:var(--system-blue);color:#fff;border-color:var(--system-blue)}
+.mumu-tab svg,.mumu-tab img{width:14px;height:14px;flex:0 0 auto;border-radius:3px}
+.mumu-tab .mumu-tab-label{max-width:120px;overflow:hidden;text-overflow:ellipsis}
+.mumu-tab-close{display:flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;font-size:11px;line-height:1;opacity:.55;flex:0 0 auto}
+.mumu-tab-close:hover{opacity:1;background:rgba(128,128,128,.35)}
+.mumu-tab.active .mumu-tab-close:hover{background:rgba(255,255,255,.25)}
 .webapp-blocked-overlay{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:var(--bg-window);color:var(--text-main);text-align:center;padding:24px}
 /* MuMuPlayer window */
 #app-mumu-window .mumu-view{flex:1;width:100%;height:100%;position:relative;background:#0b0c0e}
@@ -379,8 +391,8 @@ input:checked+.slider:before{transform:translateX(18px)}
 #snap-preview.left{top:34px;left:10px;width:calc(50% - 15px);height:calc(100% - 110px)}
 #snap-preview.right{top:34px;right:10px;width:calc(50% - 15px);height:calc(100% - 110px)}
 #snap-preview.full{top:34px;left:10px;right:10px;height:calc(100% - 110px);width:auto}
-#top-hotzone{position:fixed;top:0;left:0;width:100vw;height:40px;z-index:9999;display:none;pointer-events:auto}
-#bottom-hotzone{position:fixed;bottom:0;left:0;width:100vw;height:15px;z-index:9999;display:none;pointer-events:auto}
+#top-hotzone{position:fixed;top:0;left:0;width:100vw;height:10px;z-index:9999;display:none;pointer-events:auto}
+#bottom-hotzone{position:fixed;bottom:0;left:0;width:100vw;height:8px;z-index:9999;display:none;pointer-events:auto}
 #cc-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.4);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);z-index:10001;opacity:0;pointer-events:none;transition:opacity .3s}
 #cc-overlay.open{opacity:1;pointer-events:auto}
 #control-center{position:fixed;top:38px;right:10px;width:320px;height:380px;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);gap:10px;z-index:10002;opacity:0;transform:translateY(-150%);pointer-events:none;transition:transform .4s cubic-bezier(.16,1,.3,1),opacity .3s}
@@ -1717,6 +1729,54 @@ function restoreMumuWindow(){ if(!mumuWindow)return; mumuWindow.setAttribute('da
    simulator.html — the same page with its built-in buttons. */
 function mumuSimWinId(instId){ return `app-store-mumu-sim-${instId}-window`; }
 function getMumuSimWin(instId){ return document.getElementById(mumuSimWinId(instId)); }
+/* ---- tab strip on each simulator window: home + the device's open apps ---- */
+function mumuTabsEl(win){ return win.querySelector('.mumu-tabs'); }
+function mumuSimPost(win,msg){
+    const frame=win.querySelector('.webapp-frame');
+    try{ frame.contentWindow.postMessage(msg,'*'); }catch(e){}
+}
+function renderMumuTabs(win){
+    const instId=win._mumuInstId;
+    const wrap=document.getElementById(win.id);
+    if(!wrap)return;
+    let tabs=win._mumuApps||[];
+    const sel=win._mumuSel||'home';
+    const el=mumuTabsEl(win);
+    if(!el)return;
+    const instName=win.querySelector('.window-title-text').textContent;
+    let html=`<div class="mumu-tab${sel==='home'?' active':''}" data-mtab="home" title="${instName} home screen"><span class="mumu-tab-label">${instName}</span></div>`;
+    tabs.forEach(app=>{
+        html+=`<div class="mumu-tab${sel===app.id?' active':''}" data-mtab="${app.id}" title="${app.name}">
+            ${app.icon?`<span class="mumu-tab-ic">${app.icon}</span>`:''}
+            <span class="mumu-tab-label">${app.name}</span>
+            <span class="mumu-tab-close" data-mclose="${app.id}" title="Close ${app.name}">✕</span>
+        </div>`;
+    });
+    el.innerHTML=html;
+    el.querySelectorAll('.mumu-tab').forEach(tab=>{
+        tab.addEventListener('click',(ev)=>{
+            if(ev.target.closest('.mumu-tab-close'))return;
+            const id=tab.getAttribute('data-mtab');
+            if(win._mumuSel===id)return;
+            win._mumuSel=id;
+            renderMumuTabs(win);
+            /* tell the simulator to switch views */
+            mumuSimPost(win, id==='home'?{type:'mumu-view',view:'home'}:{type:'mumu-view',view:'app',id});
+        });
+    });
+    el.querySelectorAll('.mumu-tab-close').forEach(btn=>{
+        btn.addEventListener('click',(ev)=>{
+            ev.stopPropagation();
+            const id=btn.getAttribute('data-mclose');
+            win._mumuApps=(win._mumuApps||[]).filter(a=>a.id!==id);
+            if(win._mumuSel===id)win._mumuSel='home';
+            renderMumuTabs(win);
+            /* tell the simulator the app was closed, then go home */
+            mumuSimPost(win,{type:'mumu-app-closed',id,app:id});
+            mumuSimPost(win,{type:'mumu-view',view:'home'});
+        });
+    });
+}
 function mumuHostOpenSim(msg){
     const appId = `mumu-sim-${msg.inst.id}`;
     const id = mumuSimWinId(msg.inst.id);
@@ -1733,14 +1793,27 @@ function mumuHostOpenSim(msg){
         if (!win) return;
         win.setAttribute('data-app-id','mumuplayer');
         win.classList.add('mumu-sim-window');
+        win._mumuInstId=msg.inst.id;
+        win._mumuApps=[];
+        win._mumuSel='home';
+        /* the custom title-bar tab strip: home + open apps, switchable */
+        const tabs=document.createElement('div');
+        tabs.className='mumu-tabs';
+        const view=win.querySelector('.webapp-view');
+        view.insertBefore(tabs,view.firstChild);
+        renderMumuTabs(win);
         /* closing the simulator window powers the device off in the launcher */
         win.querySelector('.btn-close').addEventListener('click',()=>{
             mumuPost({ type:'mumu-host-closed', id: msg.inst.id });
         });
     } else {
         const frame=win.querySelector('.webapp-frame');
-        const url=`simulator.html#${encodeURIComponent(JSON.stringify(msg.inst))}`;
-        if(frame.getAttribute('src')!==url)frame.src=url;
+        /* reopening after a close: fresh boot (device state persists via the
+           dev-save/load bridge, so a reload doesn't lose anything) */
+        frame.src=`simulator.html#${encodeURIComponent(JSON.stringify(msg.inst))}`;
+        win._mumuApps=[];
+        win._mumuSel='home';
+        renderMumuTabs(win);
     }
     win.setAttribute('data-desktop',currentDesktop);
     restoreWin(win);
@@ -1763,6 +1836,58 @@ window.addEventListener('message',(e)=>{
     if(d.type==='mumu-host-open'&&d.inst&&d.inst.id!=null){ mumuHostOpenSim(d); return; }
     if(d.type==='mumu-host-close'&&d.id!=null){ mumuHostCloseSim(d.id); return; }
     if(d.type==='mumu-host-focus'&&d.id!=null){ const w=getMumuSimWin(d.id); if(w)bringToFront(w); return; }
+    /* ---- messages from a simulator window's iframe ----
+       find the sim window whose iframe sent the message */
+    const simWinByFrame=()=>{
+        let found=null;
+        document.querySelectorAll('.mumu-sim-window').forEach(w=>{
+            const f=w.querySelector('.webapp-frame');
+            if(f&&f.contentWindow===e.source)found=w;
+        });
+        return found;
+    };
+    if(d.type==='mumu-open'&&d.app){
+        const w=simWinByFrame();
+        if(w){
+            if(!(w._mumuApps||[]).some(a=>a.id===String(d.app.id))){
+                w._mumuApps=(w._mumuApps||[]).concat([{id:String(d.app.id),name:String(d.app.name||''),icon:String(d.app.icon||'')}]);
+            }
+            w._mumuSel=String(d.app.id);
+            renderMumuTabs(w);
+        }
+        return;
+    }
+    if(d.type==='mumu-view'&&d.id!=null){
+        /* the simulator switched views itself (android nav buttons): mirror it */
+        const w=simWinByFrame();
+        if(w){
+            const target=d.view==='home'?'home':String(d.view);
+            if(w._mumuSel!==target){
+                w._mumuSel=target;
+                renderMumuTabs(w);
+            }
+        }
+        return;
+    }
+    if(d.type==='mumu-close-app'&&d.app){
+        const w=simWinByFrame();
+        if(w){
+            w._mumuApps=(w._mumuApps||[]).filter(a=>a.id!==String(d.app));
+            if(w._mumuSel===String(d.app))w._mumuSel='home';
+            renderMumuTabs(w);
+        }
+        return;
+    }
+    if(d.type==='mumu-dev-save'&&d.id!=null){
+        try{ localStorage.setItem('mumu.dev.'+d.id,JSON.stringify(d.state)); }catch(err){}
+        return;
+    }
+    if(d.type==='mumu-dev-load'&&d.id!=null){
+        let st=null;
+        try{ st=JSON.parse(localStorage.getItem('mumu.dev.'+d.id)); }catch(err){}
+        try{ e.source.postMessage({type:'mumu-dev-state',id:d.id,state:st},'*'); }catch(err){}
+        return;
+    }
     /* Minecraft Launcher: open a game window embedding the selected version */
     if(d.type==='mclau-open'&&d.url){
         const id='mc-game-'+(d.game||'java').replace(/[^a-z0-9-]/gi,'');
@@ -2440,7 +2565,12 @@ function syncFullscreenChrome(){
 function fsRevealChrome(x,y){
     const win=fsTopWindow();
     if(!win)return;
-    let nearTop=y<=8;
+    /* Safari's top UI is tall (title bar + toolbar + tab/address bar), so its
+       trigger and keep zones are much bigger than a plain title bar */
+    const isSafariUi=!!(win.querySelector('.safari-top-ui')&&win.id!=='app-store-mclauncher-window');
+    const triggerTop=isSafariUi?90:14;
+    const keepPad=isSafariUi?36:24;
+    let nearTop=y<=triggerTop;
     const isDockLeft=taskbar.classList.contains('vertical-left');
     const isDockRight=taskbar.classList.contains('vertical-right');
     const isDockBottom=!isDockLeft&&!isDockRight;
@@ -2448,21 +2578,36 @@ function fsRevealChrome(x,y){
     if(isDockLeft)nearDock=x<=8;
     else if(isDockRight)nearDock=x>=window.innerWidth-8;
     else nearDock=y>=window.innerHeight-8;
-    /* while the dock (or title bar) is already on screen, keep it shown until
-       the mouse leaves its neighborhood — same behaviour as macOS */
-    if(!nearTop&&!taskbar.classList.contains('fullscreen-show')){
+    const isRevealed=win.classList.contains('reveal-top');
+    /* while the bar is on screen, the mouse hovering it keeps it there — the
+       player can actually reach and click the buttons before it slides away */
+    if(!nearTop&&isRevealed){
+        const bar=win.querySelector('.safari-top-ui')||win.querySelector('.window-titlebar');
+        if(bar){
+            const r=bar.getBoundingClientRect();
+            if(r.height>0&&y>=r.top-keepPad&&y<=r.bottom+keepPad&&x>=r.left-keepPad&&x<=r.right+keepPad)nearTop=true;
+        }
+    }
+    if(!nearTop&&isRevealed&&y<=triggerTop)nearTop=true;
+    /* while the dock is on screen, keep it until the mouse leaves its area */
+    if(!nearDock&&!taskbar.classList.contains('fullscreen-show')){
         const tRect=taskbar.getBoundingClientRect();
         if(x>=tRect.left-24&&x<=tRect.right+24&&y>=tRect.top-24&&y<=tRect.bottom+24)nearDock=true;
     }
-    if(!nearTop&&win.classList.contains('reveal-top')&&y<=40)nearTop=true;
+    /* linger: once revealed, the bar stays a beat after the mouse leaves so a
+       slow move toward a button doesn't lose it */
+    clearTimeout(fsRevealChrome._t);
     if(nearTop){
         document.body.classList.remove('fs-hidden');
         document.body.classList.add('fs-reveal-top');
         win.classList.add('reveal-top');
     }else{
-        document.body.classList.add('fs-hidden');
-        document.body.classList.remove('fs-reveal-top');
-        document.querySelectorAll('.window.fullscreen').forEach(w=>w.classList.remove('reveal-top'));
+        fsRevealChrome._t=setTimeout(()=>{
+            if(fsTopWindow()!==win)return;
+            document.body.classList.add('fs-hidden');
+            document.body.classList.remove('fs-reveal-top');
+            document.querySelectorAll('.window.fullscreen').forEach(w=>w.classList.remove('reveal-top'));
+        },900);
     }
     taskbar.classList.toggle('fullscreen-show',nearDock);
 }
